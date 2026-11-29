@@ -1,10 +1,10 @@
-# The Teahouse app (CLIENT-API.md §7 step 4): the interface in app/, the
+# The Teahouse app (docs/zh/f-records.md step 4): the interface in app/, the
 # engine in client/, packaged by Tauri 2 for Windows and Android.
 #   web      type-check and build the interface
 #   windows  NSIS installer (Teahouse_<version>_x64-setup.exe)
 #   android  APK for arm64 phones, signed so it installs directly
 #   client-windows  teahouse-client.exe on its own: the engine's command line,
-#            including the MCP server an AI member runs (docs/MCP.md)
+#            including the MCP server an AI member runs (docs/zh/16-machines.md)
 # Artifacts are attached to each run (Actions → this workflow → Artifacts).
 #
 # CI minutes are paid for: a pull request only type-checks and builds the
@@ -84,7 +84,7 @@ jobs:
           if-no-files-found: error
 
   # The engine alone, for Windows: `teahouse-client mcp` is what Claude's
-  # desktop app runs to give an AI a seat (docs/MCP.md §3).
+  # desktop app runs to give an AI a seat (docs/zh/16-machines.md).
   client-windows:
     if: github.event_name != 'pull_request'
     runs-on: windows-latest
@@ -251,7 +251,7 @@ jobs:
             teahouse-engine-cli-windows-x64.exe --clobber
           # 旧名字容易被当成第二个安装包，从发布页上撤掉
           gh release delete-asset nightly teahouse-client-windows-x64.exe --yes 2>/dev/null || true
-          # 版本号和代号写在 app/package.json（docs/RELEASING.md 第 3 节）
+          # 版本号和代号写在 app/package.json（docs/zh/20-release.md）
           pkg=$(gh api "repos/$GITHUB_REPOSITORY/contents/app/package.json?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw')
           release="v$(echo "$pkg" | jq -r '.version' | cut -d. -f1,2) $(echo "$pkg" | jq -r '.codename')"
           gh release edit nightly --title "$release · 最新测试版 · $(date -u +%Y-%m-%d) · ${GITHUB_SHA::7}" \

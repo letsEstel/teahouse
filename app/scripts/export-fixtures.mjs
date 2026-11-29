@@ -40,7 +40,7 @@ try {
   mkdirSync(out, { recursive: true })
   const doc = {
     format: 'teahouse-fixtures/1',
-    about: '六间示例茶馆（中文），形状照 docs/CLIENT-API.md 第 3 节；files[].text 是仓库里的文件原文（第 1 节的格式），图片没有原文。由 app/ 的 npm run export-fixtures 生成，不要手改。',
+    about: '六间示例茶馆（中文），形状照 docs/zh/12-copy.md；files[].text 是仓库里的文件原文（第 1 节的格式），图片没有原文。由 app/ 的 npm run export-fixtures 生成，不要手改。',
     houses,
   }
   writeFileSync(out + 'houses.zh.json', JSON.stringify(doc, null, 2) + '\n')

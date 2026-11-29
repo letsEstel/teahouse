@@ -1,4 +1,4 @@
-// 引擎返回的数据模型：docs/CLIENT-API.md 第 3 节，逐字照搬。
+// 引擎返回的数据模型：docs/zh/12-copy.md，逐字照搬。
 // 用户写的内容都是普通字符串（不分语言）；界面自身的文字走 i18n。
 // 与 main 上的定稿（8e931bf）一致。标了"提议"的是合同里还没有的，全部可选。
 
@@ -44,7 +44,7 @@ export interface Notification {
  *  'ai' 是旧引擎的说法，也算机器 */
 export interface Member { id: string; name: string; role: Role; joined: string; kind?: 'human' | 'machine' | 'ai'; agent?: string; devices?: DeviceInfo[] }
 export const isMachine = (m: Pick<Member, 'kind'>) => m.kind === 'machine' || m.kind === 'ai'
-/** 我的一台设备（docs/DEVICES.md）。name 为空 = 第一台设备；fingerprint 形如 SHA256:… */
+/** 我的一台设备（docs/zh/09-invite.md）。name 为空 = 第一台设备；fingerprint 形如 SHA256:… */
 export interface DeviceInfo { name: string; fingerprint: string; added: string; thisDevice: boolean }
 export interface Event { by: string; act: Act; title: string; when: string; problem?: string; status?: Status }
 /** id = 留言文件的仓库路径；when = 进入茶馆的时间，writtenAt = 文件名里的时间戳 */
@@ -143,7 +143,7 @@ export interface Commands {
 
   openProblem: [HouseArg & { title: string; body: { heading: string; text: string }[] }, WriteResult]
   setStatus: [HouseArg & { problem: string; status: Status; owner?: string }, WriteResult]
-  /** text = frontmatter 之后的整段 Markdown（摘要和 ## 各节）；状态、负责人不变。茶客的自动变成提案 */
+  /** text = frontmatter 之后的整段 Markdown（摘要和 ## 各节）；状态、负责人不变。客人的自动变成提案 */
   updateProblem: [HouseArg & { problem: string; title?: string; text?: string }, WriteResult]
   /** 链接成果：kind = link，带 url（http/https）和可选的 note；text 是说明 */
   addWork: [HouseArg & { problem: string; kind: WorkKind; title: string; text?: string; fromPath?: string; url?: string; note?: string }, WriteResult]
@@ -152,7 +152,7 @@ export interface Commands {
   note: [HouseArg & { problem?: string; notice?: string; proposal?: string; text: string; attachments?: NoteAttachment[] }, WriteResult]
   removeNote: [HouseArg & { id: string }, WriteResult]
   postNotice: [HouseArg & { title: string; text: string }, WriteResult]
-  /** notice = 公告名或路径；茶客的自动变成提案 */
+  /** notice = 公告名或路径；客人的自动变成提案 */
   updateNotice: [HouseArg & { notice: string; title?: string; text?: string }, WriteResult]
   propose: [HouseArg & { problem: string; title: string; reason?: string; changes: Change[] }, WriteResult]
   withdraw: [HouseArg & { proposal: string }, WriteResult]
@@ -160,11 +160,11 @@ export interface Commands {
   decline: [HouseArg & { proposal: string; reason?: string }, WriteResult]
   seat: [HouseArg & { remove?: string; role?: { id: string; role: Role } }, WriteResult]
   invite: [HouseArg & { role?: Role; name?: string; days?: number; kind?: 'human' | 'machine'; agent?: string }, string]
-  /** 老板在邀请里预填的名字（配对码则是新设备的名字）；不消耗邀请，猜错计入和 redeem 相同的限速 */
+  /** 东家在邀请里预填的名字（配对码则是新设备的名字）；不消耗邀请，猜错计入和 redeem 相同的限速 */
   inviteInfo: [{ relay?: string; code: string }, { name?: string }]
   /** name 不写就用邀请里的名字 */
   redeem: [{ relay: string; code: string; name?: string }, HouseSummary]
-  /** 名字归本人（法则第 21 条）：不写 member 是改自己，老板可以改任何人。id 不变，重名返回 relay_refused；返回成员 id */
+  /** 名字归本人（法则第 21 条）：不写 member 是改自己，东家可以改任何人。id 不变，重名返回 relay_refused；返回成员 id */
   rename: [HouseArg & { name: string; member?: string }, string]
   /** 配对码 TH-…@relay：10 分钟、一次，对这台设备在该 Relay 上的所有茶馆有效。name = 新设备的名字 */
   pair: [{ house?: string; name?: string }, string]

@@ -16,10 +16,10 @@
 
   // id 为空时是"提案列表"：宽屏显示列表 + 第一份提案，窄屏只显示列表（两级页面）。
   let { house, id, refresh }: { house: House; id?: string; refresh?: () => void } = $props()
-  // 地址里点名的提案找不到（已经处理过，或者地址错了）时，不能悄悄换成另一份：老板会以为在看这一份
+  // 地址里点名的提案找不到（已经处理过，或者地址错了）时，不能悄悄换成另一份：东家会以为在看这一份
   let p = $derived(id === undefined ? house.proposals[0] : house.proposals.find((x) => x.id === id))
   let author = $derived(member(house, p?.by ?? ''))
-  // 茶客提出的新问题也是提案：它的编号是在茶客自己的副本里取的，正本上可能还没有这个问题，
+  // 客人提出的新问题也是提案：它的编号是在客人自己的副本里取的，正本上可能还没有这个问题，
   // 也可能已经被别人用掉（采纳时引擎会改号，Renumbered:）。所以这种提案不链接到同号的问题
   const newProblem = isNewProblem
   let isNew = $derived(!!p && newProblem(p))
@@ -28,7 +28,7 @@
   let owner = $derived(host(house))
   let kind = $derived(p ? proposalAct(p) : null)
   const actLabel = (q: Proposal) => { const k = proposalAct(q); return t(`prop.act.${k.act}`) + (k.more ? t('prop.actMore', { n: k.more }) : '') }
-  // 伙计当管理员（2026-11-07）：采纳、不采纳；改座位表或茶馆设置的只归老板
+  // 伙计当管理员（2026-11-07）：采纳、不采纳；改座位表或茶馆设置的只归东家
   let decider = $derived(me.role === 'host' || (me.role === 'steward' && !!p && !hostOnly(p)))
   let canDecline = $derived(me.role === 'host' || (!!p && !stewardCannotDecline(p, p.problem === 'board' || house.problems.some((x) => x.id === p.problem))))
   let outcome = $state<'pending' | 'merged' | 'rejected'>('pending')

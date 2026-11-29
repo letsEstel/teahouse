@@ -246,7 +246,7 @@ printf '  检查 · check:    sudo -u teahouse %s --root %s check\n' "$BIN" "$RO
 printf '  日志 · audit:    %s/log/audit.log\n' "$ROOT"
 if [ -n "$invite" ]; then
   printf '\n\033[1m开张邀请 · Founding invitation\033[0m（一次性，7 天内有效 · one-time, valid 7 days）\n'
-  printf '  把下面这一整行发给要当老板的人，让他在客户端里粘贴：\n'
+  printf '  把下面这一整行发给要当东家的人，让他在客户端里粘贴：\n'
   printf '  Send this whole line to the person who will be the host; they paste it into the client:\n\n'
   printf '    %s\n\n' "$invite"
 fi

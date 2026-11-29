@@ -3,14 +3,14 @@
   import type { House, Role } from '../api/types'
   import { t } from '../i18n/index.svelte'
 
-  // 老板邀请人入座（INVITE.md）：选角色和有效期，生成一次性的邀请，复制后用微信等任何方式发出去。
+  // 东家邀请人入座（docs/zh/09-invite.md）：选角色和有效期，生成一次性的邀请，复制后用微信等任何方式发出去。
   let { house, onclose }: { house: House; onclose: () => void } = $props()
   let hasSteward = $derived(house.members.some((m) => m.role === 'steward'))
   let role = $state<Role>('guest')
   let days = $state(7)
   let name = $state('')
-  // 邀请一台机器（法则第 17 条、docs/AI-入座.md）：AI、CI、脚本都算。邀请上带 kind = machine 和 agent（哪种机器）。
-  // 只是标记，不限制角色；默认茶客
+  // 邀请一台机器（法则第 17 条、docs/zh/16-machines.md）：AI、CI、脚本都算。邀请上带 kind = machine 和 agent（哪种机器）。
+  // 只是标记，不限制角色；默认客人
   let machine = $state(false)
   let agent = $state('')
   function setMachine(on: boolean) {

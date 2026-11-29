@@ -1,5 +1,5 @@
 <script lang="ts">
-  // 大云晓钟：收件箱（docs/NAMES.zh.md）。
+  // 大云晓钟：收件箱（docs/zh/d-glossary.md）。
   import Shape from '../lib/Shape.svelte'
   import MachineMark from '../lib/MachineMark.svelte'
   import Loading from '../lib/Loading.svelte'

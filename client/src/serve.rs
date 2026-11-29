@@ -1,4 +1,4 @@
-//! `serve`: the development HTTP interface (CLIENT-API.md §4): the same
+//! `serve`: the development HTTP interface (docs/zh/b-commands.md): the same
 //! commands as Tauri's `invoke`, as `POST http://127.0.0.1:<port>/v1/<command>`
 //! with JSON in and the `{ok, data|error}` envelope out. It also syncs every
 //! teahouse in the background.

@@ -1,6 +1,6 @@
 //! # teahouse-client
 //!
-//! The client engine of docs/CLIENT-API.md: every teahouse is a full local
+//! The client engine of docs/zh/b-commands.md: every teahouse is a full local
 //! clone, and the interface reaches it only through the commands of §4,
 //! never through git. Git is libgit2 inside the process; no git program is
 //! ever run, so the same engine builds for Android.
@@ -41,7 +41,7 @@ use std::path::{Path, PathBuf};
 use teahouse_core::PublicKey;
 use write::{ChangeArg, Content, SectionArg, WorkKindArg, Writer};
 
-/// `invite`'s options (CLIENT-API.md §4; `kind`/`agent`: docs/MCP.md §2).
+/// `invite`'s options (docs/zh/b-commands.md; `kind`/`agent`: docs/zh/16-machines.md).
 #[derive(Debug, Default, Deserialize)]
 pub struct InviteOptions {
     pub role: Option<String>,
@@ -323,7 +323,7 @@ impl Client {
             cmd
         })?;
         // An invitation names one teahouse; a pairing code every teahouse
-        // where the other device sits (docs/DEVICES.md §4).
+        // where the other device sits (docs/zh/09-invite.md).
         let houses: Vec<String> = out
             .lines()
             .filter_map(|l| l.strip_prefix("house "))
@@ -635,7 +635,7 @@ impl Client {
         Ok(rel)
     }
 
-    /// Runs one command of CLIENT-API.md §4 and returns its envelope:
+    /// Runs one command of docs/zh/b-commands.md and returns its envelope:
     /// `{ok: true, data}` or `{ok: false, error}`.
     pub fn call(&self, command: &str, args: Value) -> Value {
         match self.dispatch(command, args) {

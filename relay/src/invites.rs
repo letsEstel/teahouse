@@ -1,4 +1,4 @@
-//! Invitations (docs/INVITE.md): the host creates a one-time code; whoever
+//! Invitations (docs/zh/09-invite.md): the host creates a one-time code; whoever
 //! redeems it gets a seat, written by the relay on the host's behalf.
 //!
 //! * A **founding** invitation (`teahouse-relay found`, role host) names a
@@ -754,7 +754,7 @@ fn redeem_locked(
 ) -> Result<Seated> {
     let code = normalize(code).ok_or_else(|| Error(NOT_VALID.into()))?;
     let Some((house_id, file)) = find(root, &code)? else {
-        // Not an invitation: perhaps a pairing code (docs/DEVICES.md).
+        // Not an invitation: perhaps a pairing code (docs/zh/09-invite.md).
         if let Some(seated) = crate::devices::redeem_pair(root, key, &code, name)? {
             return Ok(seated);
         }

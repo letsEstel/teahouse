@@ -323,7 +323,7 @@ impl Git {
     /// Values of the `key:` trailer, parsed by git's own trailer parser.
     /// Whether `commit` or one of its ancestors records a decision on
     /// proposal `id` (`<owner>/<name>`): an adoption or a decline carries
-    /// `Proposal: <id>` (CLIENT-API.md §1.5).
+    /// `Proposal: <id>` (docs/zh/06-rules.md).
     pub fn mentions_proposal(&self, commit: &str, id: &str) -> Result<bool> {
         let escaped: String = id
             .chars()

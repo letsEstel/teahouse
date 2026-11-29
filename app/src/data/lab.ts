@@ -1,4 +1,4 @@
-// 液滴论文小组：实验室里四个人合写一篇论文。当前用户是茶客（博士生叶舟）。
+// 液滴论文小组：实验室里四个人合写一篇论文。当前用户是客人（博士生叶舟）。
 import type { House } from './types'
 
 const section3 = { zh: '第 3 节草稿', en: 'Draft of Section 3', de: 'Entwurf von Abschnitt 3' }

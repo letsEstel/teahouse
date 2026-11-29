@@ -1,4 +1,4 @@
-// 康德读书会：六个人每周读《纯粹理性批判》，读不懂的地方写成问题。当前用户是茶客。
+// 康德读书会：六个人每周读《纯粹理性批判》，读不懂的地方写成问题。当前用户是客人。
 import type { House } from './types'
 
 const glossary = { zh: '术语对照表', en: 'Glossary of terms', de: 'Begriffsverzeichnis' }

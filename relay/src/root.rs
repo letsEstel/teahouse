@@ -6,8 +6,8 @@
 //!   houses/<id>.git     one bare repository per teahouse
 //!   hooks/              pre-receive / post-receive, shared by every house
 //!   log/audit.log       append-only JSON lines, one per decision
-//!   blobs/<id>/<sha256> attachments of each teahouse (CLIENT-API.md §1.6)
-//!   invites/<id>/       pending invitations, by code hash (INVITE.md)
+//!   blobs/<id>/<sha256> attachments of each teahouse (docs/zh/10-store.md)
+//!   invites/<id>/       pending invitations, by code hash (docs/zh/09-invite.md)
 //!   relay_signing_key   the relay's own key, for commits it writes
 //!   tmp/                scratch space for index files
 //! ```

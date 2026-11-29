@@ -4,11 +4,11 @@
   import { member, self, type House } from '../api/view'
   import { t } from '../i18n/index.svelte'
 
-  // 名字归本人（法则第 21 条）：每个人都能改自己的名字，老板还能改任何人的。id 不变；
+  // 名字归本人（法则第 21 条）：每个人都能改自己的名字，东家还能改任何人的。id 不变；
   // 新名字不能和别人重复，这里先提示一声，最后由 Relay 判断。提交由 Relay 代写，留在历史里。
   let { house, refresh, onclose }: { house: House; refresh: () => void; onclose: () => void } = $props()
   let me = $derived(self(house))
-  /** 空 = 我自己；老板可以选别人 */
+  /** 空 = 我自己；东家可以选别人 */
   let picked = $state('')
   let who = $derived(picked || house.me)
   let target = $derived(member(house, who))

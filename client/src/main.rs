@@ -14,7 +14,7 @@
 //! `key` prints this device's public key (making it on first use), for
 //! seating a device by hand during development. `dev-seed` builds the
 //! example teahouses on a local relay (`scripts/dev-stack.sh` runs it).
-//! `mcp` is an MCP server on stdio for an AI member (docs/MCP.md). `watch`
+//! `mcp` is an MCP server on stdio for an AI member (docs/zh/16-machines.md). `watch`
 //! prints new notifications as JSON lines (the inbox, 0026).
 
 use std::path::PathBuf;

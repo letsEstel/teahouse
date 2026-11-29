@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The whole development stack in one command (docs/CLIENT-API.md §6):
+# The whole development stack in one command (docs/zh/19-i18n.md):
 #
 #   1. a local relay in a scratch directory (no sshd: the engines reach it
 #      through its forced command, `teahouse-local://`);

@@ -1,4 +1,4 @@
-//! The write commands of CLIENT-API.md §4: write locally first, then try to
+//! The write commands of docs/zh/b-commands.md: write locally first, then try to
 //! push. Every commit is signed with the device key.
 //!
 //! * Preflight: the engine checks roles and texts with `teahouse-core`
@@ -68,7 +68,7 @@ fn attachment_name(name: Option<&str>, from: &str) -> String {
     }
 }
 
-/// Largest attachment (CLIENT-API.md §1.6).
+/// Largest attachment (docs/zh/10-store.md).
 pub const MAX_BLOB: u64 = 100 * 1024 * 1024;
 
 #[derive(Debug, Serialize)]
@@ -1291,14 +1291,14 @@ impl<'c> Writer<'c> {
         }
         let mut tree = index.write_tree_to(repo)?;
         // A new problem whose number main took meanwhile moves to the next
-        // free number, inside this merge (CLIENT-API.md §1.5).
+        // free number, inside this merge (docs/zh/06-rules.md).
         let mut problem = p.problem.clone();
         let mut renumbered = Vec::new();
         let base = repo.merge_base(head.id(), tip)?;
         let base_tree = repo.find_commit(base)?.tree()?;
         let theirs_tree = theirs.tree()?;
         let diff = repo.diff_tree_to_tree(Some(&base_tree), Some(&theirs_tree), None)?;
-        // 座位表和茶馆设置只归老板（法则第 8、9 条）：伙计采纳这样的提案，Relay 会拒绝，这里先说清楚
+        // 座位表和茶馆设置只归东家（法则第 8、9 条）：伙计采纳这样的提案，Relay 会拒绝，这里先说清楚
         if self.role() == Role::Steward
             && (p.problem == "meta"
                 || diff.deltas().any(|d| {
@@ -1396,7 +1396,7 @@ impl<'c> Writer<'c> {
         } else {
             "meta".into()
         };
-        // 新问题的提案还没有问题可面向，这条记录只能写 Problem: meta，而 meta 只有老板能用（法则第 8 条）
+        // 新问题的提案还没有问题可面向，这条记录只能写 Problem: meta，而 meta 只有东家能用（法则第 8 条）
         if problem == "meta" && self.role() == Role::Steward {
             return Err(Error::new(
                 Code::Forbidden,
@@ -1426,7 +1426,7 @@ impl<'c> Writer<'c> {
 
     /// The host removes an attachment's content for good: the reference is
     /// marked `purged: <time> <host>` (a signed commit), and once that is on
-    /// the relay, the relay deletes the file (CLIENT-API.md §1.6).
+    /// the relay, the relay deletes the file (docs/zh/10-store.md).
     pub fn purge_blob(self, id: &str, args: &Value) -> Result<WriteResult> {
         self.require(&[Role::Host], "purgeBlob")?;
         // A work's attachment, or a post's (its commit faces the post's topic).

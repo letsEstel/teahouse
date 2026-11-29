@@ -1,4 +1,4 @@
-//! Frontmatter (CLIENT-API.md §1.1): one level of `key: value` between
+//! Frontmatter (docs/zh/12-copy.md): one level of `key: value` between
 //! `---` lines at the top of a file, and the attachment references of §1.6
 //! that use it. Shared by the relay (which checks references) and the
 //! client engine (which reads and writes them).

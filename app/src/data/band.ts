@@ -1,4 +1,4 @@
-// 旧鞋带乐队：一支业余乐队筹备第一场演出。当前用户是老板（主唱鹿鸣）。
+// 旧鞋带乐队：一支业余乐队筹备第一场演出。当前用户是东家（主唱鹿鸣）。
 import type { House } from './types'
 
 const venues = { zh: '三处场地对比', en: 'Three venues compared', de: 'Drei Orte im Vergleich' }

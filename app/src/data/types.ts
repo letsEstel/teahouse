@@ -29,7 +29,7 @@ export interface Note { by: string; text: Text; when: string
   /** 假数据里留言带的附件（只在演示时写进来） */
   attachments?: { id: string; kind: 'image' | 'file'; title: string }[] }
 
-/** 公告板上的一条公告（board/ 目录下一个文件），只有老板和伙计能张贴 */
+/** 公告板上的一条公告（board/ 目录下一个文件），只有东家和伙计能张贴 */
 export interface Notice {
   id: string; by: string; title: Text; text: Text; when: string
   /** 回应，同样按进入茶馆的先后排列 */
@@ -77,7 +77,7 @@ export interface House {
   name: Text
   /** 大标题的断行位置，按语言给出 */
   nameLines: { zh: string[]; en: string[]; de?: string[] }
-  /** 招牌：老板写的一句话 */
+  /** 招牌：东家写的一句话 */
   sign: Text
   founded: string
   capacity: number

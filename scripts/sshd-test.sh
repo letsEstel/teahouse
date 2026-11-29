@@ -19,7 +19,7 @@
 # Non-root caveat for A: sshd only runs an AuthorizedKeysCommand whose path is
 # root-owned, which a binary in target/ is not. The test first checks that
 # sshd refuses the shipped line as is, then starts the relay through the
-# root-owned /usr/bin/env. In production install the binary as root (RELAY.md §5).
+# root-owned /usr/bin/env. In production install the binary as root (docs/zh/a-laws.md).
 set -uo pipefail
 
 here="$(cd "$(dirname "$0")/.." && pwd)"
@@ -270,7 +270,7 @@ EOF
   expect ok "T4c 伙计推送 works/ 到 main" "main -> main" git_as zhou -C "$c/zhou" push origin main
 
   if [[ $method == A ]]; then
-    # INVITE.md rule 6: a key with no seat gets in, but can only redeem.
+    # docs/zh/09-invite.md: a key with no seat gets in, but can only redeem.
     expect fail "T5 包厢外的密钥：只能兑换邀请" "can only redeem" ssh_as outsider "$user@localhost" "git-upload-pack 'wutong'"
   else
     expect fail "T5 包厢外的密钥：ssh 被拒" "Permission denied" ssh_as outsider "$user@localhost"

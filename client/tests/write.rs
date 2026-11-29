@@ -2,7 +2,7 @@
 //! push goes to a real relay (`teahouse-relay shell`, the forced command
 //! sshd runs, through the engine's development transport), and the relay
 //! judges with the git program. So these tests are also the cross-check of
-//! CLIENT-API.md §7: what libgit2 writes and signs, git accepts.
+//! docs/zh/f-records.md: what libgit2 writes and signs, git accepts.
 
 use serde_json::{json, Value};
 use std::fs;
@@ -387,8 +387,8 @@ fn the_whole_flow_reaches_the_relay_signed() {
     }
 }
 
-/// 伙计当管理员（用户 2026-11-07 定）：采纳、不采纳茶客的提案；
-/// 座位表和 meta 只归老板，引擎先说清楚，不等 Relay 拒绝。
+/// 伙计当管理员（用户 2026-11-07 定）：采纳、不采纳客人的提案；
+/// 座位表和 meta 只归东家，引擎先说清楚，不等 Relay 拒绝。
 #[test]
 fn the_steward_adopts_and_declines() {
     let w = World::new("steward-adopts");
@@ -1675,7 +1675,7 @@ fn attachments_go_to_the_cache_and_into_git_as_references() {
     assert_eq!(fs::read(path.as_str().unwrap()).unwrap(), b"\x89PNG fake");
     // Only the small reference went into git.
     let text = w.relay_git(&["show", "main:works/0001/车位照片.png.ref.md"]);
-    // Values with `:` are quoted (CLIENT-API.md §1.1).
+    // Values with `:` are quoted (docs/zh/12-copy.md).
     assert!(
         text.contains("blob: \"sha256:") && text.contains("type: image/png"),
         "{text}"

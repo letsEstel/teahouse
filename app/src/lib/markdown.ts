@@ -159,7 +159,7 @@ export const isMarkdown = (path: string) => /\.md$/i.test(path) && !/\.(ref|link
 
 /**
  * 差异里的 frontmatter 只是文件的元数据，审阅时不用看：新文件和没动过的都去掉。
- * 这几行本身被改了就留着，老板要看得到改了什么。
+ * 这几行本身被改了就留着，东家要看得到改了什么。
  */
 export function bodyLines(lines: DiffLine[]): DiffLine[] {
   const live = lines.map((l, i) => ({ l, i })).filter((x) => x.l.kind !== 'del')

@@ -8,7 +8,7 @@
   import { prepareFile } from '../lib/images'
   import { t } from '../i18n/index.svelte'
 
-  // 发起提案（茶客的核心动作）：面向哪个问题 → 改什么 → 为什么 → 交给老板。
+  // 发起提案（客人的核心动作）：面向哪个问题 → 改什么 → 为什么 → 交给东家。
   // arg：问题编号，或 "new" 表示提议一个新问题。
   let { house, arg }: { house: House; arg?: string } = $props()
   let me = $derived(self(house))
@@ -83,7 +83,7 @@
 
   const kinds: WorkKind[] = ['doc', 'plan', 'table', 'image']
 
-  // 交给引擎：问题 → propose；新问题 → openProblem；公告 → postNotice（茶客的这两种会被引擎转成提案）
+  // 交给引擎：问题 → propose；新问题 → openProblem；公告 → postNotice（客人的这两种会被引擎转成提案）
   async function submit() {
     if (missing.length) return
     let done: unknown = null

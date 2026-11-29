@@ -1,5 +1,5 @@
 <script lang="ts">
-  // 设计陈列页（docs/DESIGN.md）：所有颜色、字体、符号和组件的各种状态排在一页上。
+  // 设计陈列页（docs/zh/18-design.md）：所有颜色、字体、符号和组件的各种状态排在一页上。
   // 只在开发和假数据里打开（#/<茶馆>/design），截图脚本也拍它：改了样式，一张图就看出改坏了哪里。
   import Shape from '../lib/Shape.svelte'
   import Room from '../lib/Room.svelte'
@@ -28,7 +28,7 @@
 </script>
 
 <div class="wrap">
-  <div class="label">DESIGN.md</div>
+  <div class="label">docs/zh/18-design.md</div>
   <h1>{t('design.title')}</h1>
   <p class="consequence">{t('design.lead')}</p>
 

@@ -511,7 +511,7 @@ export default {
   'prop.viewRead': 'Read it',
   'prop.viewDiff': 'See changes',
 
-  // 茶客提出的新问题（提案）：编号采纳后才定
+  // 客人提出的新问题（提案）：编号采纳后才定
   'prop.newProblem': 'A new problem · numbered when adopted',
   'prop.newShort': 'New',
 
@@ -551,7 +551,7 @@ export default {
 
   // 设计陈列页（只在开发和假数据里）
   'design.title': 'Design gallery',
-  'design.lead': 'Every colour, typeface, mark and component state. Look here first after changing styles. Notes in docs/DESIGN.md.',
+  'design.lead': 'Every colour, typeface, mark and component state. Look here first after changing styles. Notes in docs/zh/18-design.md.',
   'design.colors': 'Colour',
   'design.type': 'Type',
   'design.body': 'Body text is 15 px with a line height of 1.6. Hierarchy comes from size, weight and space, not cards or shadows.',

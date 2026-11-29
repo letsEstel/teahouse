@@ -1,4 +1,4 @@
-//! The attachment store (CLIENT-API.md §1.6): files named by their SHA-256
+//! The attachment store (docs/zh/10-store.md): files named by their SHA-256
 //! under `<root>/blobs/<house>/`, reached over the same ssh channel as git.
 //! Seated members upload and download; only the host deletes (purge).
 

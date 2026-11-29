@@ -3,7 +3,7 @@
   import { t, date } from '../i18n/index.svelte'
   import type { DeviceInfo, House } from '../api/types'
 
-  // 我的设备（docs/DEVICES.md）：同一个座位坐在几台设备上。
+  // 我的设备（docs/zh/09-invite.md）：同一个座位坐在几台设备上。
   // 在旧设备上"添加一台设备"拿到配对码，在新设备的"加入一间茶馆"里粘贴。
   // 移除：只能移除自己的另一台设备，不能移除正在用的这台，也不能移除最后一台（法则第 19 条）。
   // 移除和配对都对这台设备所在的全部茶馆生效，所以这里不按茶馆分开显示。

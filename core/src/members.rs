@@ -2,17 +2,17 @@
 //!
 //! Invariants (说明书 第四节):
 //! 1. 1 ≤ members ≤ 15
-//! 2. exactly one host (老板)
+//! 2. exactly one host (东家)
 //! 3. at most one steward (伙计)
-//! 4. everyone else is a guest (茶客)
+//! 4. everyone else is a guest (客人)
 //! 5. member ids and keys are unique
 //! 6. `kind = "machine"` marks a machine (an AI, a CI job, a script); it is a
 //!    label, not a rank (any role), and `agent` appears only on machines
-//!    (法则第 17 条, docs/MCP.md). The older spelling `kind = "ai"` means
+//!    (法则第 17 条, docs/zh/16-machines.md). The older spelling `kind = "ai"` means
 //!    the same and is kept as written.
 //! 7. a member has 1–5 devices: `key`, plus `[[device]]` tables naming them
 //!    (`version = 2`); every key in the chart is unique (法则第 18 条,
-//!    docs/DEVICES.md)
+//!    docs/zh/09-invite.md)
 
 use crate::key::PublicKey;
 use crate::toml::{self, Value};
@@ -23,18 +23,18 @@ pub const MAX_MEMBERS: usize = 15;
 /// The format of a chart without `[[device]]`; it is written whenever
 /// nobody has more than one device, so such charts never change.
 pub const FORMAT_VERSION: i64 = 1;
-/// The format with `[[device]]` tables (docs/DEVICES.md).
+/// The format with `[[device]]` tables (docs/zh/09-invite.md).
 pub const FORMAT_VERSION_DEVICES: i64 = 2;
 /// Devices (keys) per member, the first included (法则第 18 条).
 pub const MAX_DEVICES: usize = 5;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Role {
-    /// 老板 — full write access, merges proposals, manages seats.
+    /// 东家 — full write access, merges proposals, manages seats.
     Host,
     /// 伙计 — writes problems/works/board directly; designated heir.
     Steward,
-    /// 茶客 — reads everything, writes only proposals.
+    /// 客人 — reads everything, writes only proposals.
     Guest,
 }
 
@@ -65,7 +65,7 @@ impl Role {
     }
 }
 
-/// Whether a seat is held by a person or a machine (docs/MCP.md §2).
+/// Whether a seat is held by a person or a machine (docs/zh/16-machines.md).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Default)]
 pub enum Kind {
     #[default]

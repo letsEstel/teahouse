@@ -1,4 +1,4 @@
-//! The JSON the engine returns: CLIENT-API.md §3, field for field.
+//! The JSON the engine returns: docs/zh/12-copy.md, field for field.
 
 use serde::Serialize;
 
@@ -172,13 +172,13 @@ pub struct Member {
     pub id: String,
     pub name: String,
     pub role: &'static str,
-    /// `human` or `machine` (docs/MCP.md §2; a chart's older `ai` is shown
+    /// `human` or `machine` (docs/zh/16-machines.md; a chart's older `ai` is shown
     /// as `machine`): the interface marks machines.
     pub kind: &'static str,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub agent: Option<String>,
     pub joined: String,
-    /// Only on this device's own seat: its devices (docs/DEVICES.md §5).
+    /// Only on this device's own seat: its devices (docs/zh/09-invite.md).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub devices: Option<Vec<DeviceInfo>>,
 }
@@ -450,7 +450,7 @@ pub struct FileView {
     pub history: Vec<HistoryEntry>,
 }
 
-/// What someone wrote that the relay refused (CLIENT-API.md §4 `drafts`).
+/// What someone wrote that the relay refused (docs/zh/b-commands.md `drafts`).
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
 pub struct Draft {
     pub id: String,

@@ -1,6 +1,6 @@
 //! teahouse-relay — the role-enforcing git gateway of 茶馆 (Teahouse).
 //!
-//! Architecture (see docs/RELAY.md):
+//! Architecture (see docs/zh/a-laws.md):
 //! * OpenSSH authenticates members by their ed25519 keys (decades of
 //!   battle-testing; we do not write our own crypto or transport).
 //! * Every member key is forced into `teahouse-relay shell <key>`, which only
@@ -60,7 +60,7 @@ INTERNAL (invoked by sshd / git):
 
 DEVELOPMENT ONLY:
     local-ssh <user@host> <command>
-                         a GIT_SSH_COMMAND that skips sshd (see docs/RELAY.md)
+                         a GIT_SSH_COMMAND that skips sshd (see docs/zh/a-laws.md)
 ";
 
 struct Args {
