@@ -5,7 +5,7 @@
 //! same device key, the same commands and JSON as CLIENT-API.md §4.
 //! `kind = "machine"` is a label, not a rank (法则第 17 条): the tools offered
 //! follow the seats this AI holds. Every member gets the guest's tools; a steward
-//! also `setStatus` and `removeNote`; a host also `adopt`, `decline`,
+//! also `setStatus`, `removeNote`, `adopt` and `decline`; a host also
 //! `seat`, `invite` and `purgeBlob`. The server adds no limits of its own:
 //! the engine and the relay's laws decide, per teahouse, as for anyone.
 //!
