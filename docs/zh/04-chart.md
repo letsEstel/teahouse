@@ -8,7 +8,7 @@
 
 `core/` 的回答是：拒绝，不猜。
 
-## 想清楚：五份写坏的座位表
+## 五份写坏的座位表
 
 座位表是包厢里的 `.teahouse/members.toml`。梧桐里三号院的开头是这样的：
 
@@ -56,7 +56,7 @@ key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIQ+fVB/NtWS4vKtRKxWqjZeVSk+pJW+chz1l
 
 文件格式只认 TOML 的一个很小的子集：注释、`key = value`、`[表]`、`[[表数组]]`、双引号字符串、整数、布尔值。数组、内联表、点号键、单引号字符串、多行字符串、浮点数、日期，一律拒绝，并报出行号。
 
-## 看一眼代码
+## 代码精读
 
 <!-- 摘自 core/src/toml.rs -->
 ```rust
