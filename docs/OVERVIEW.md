@@ -104,7 +104,7 @@ Of these nine steps, our code appears in 1, 2, 3, 5, 7 and 9. The rest belongs t
 
 ## Going further
 
-- To use Teahouse: the [user guide](https://github.com/letsEstel/teahouse/blob/main/docs/USER-GUIDE.md) (in Chinese).
+- To use Teahouse: the [book, chapter 1](https://github.com/letsEstel/teahouse/blob/main/docs/zh/01-seats.md) (in Chinese).
 - To read the code: [for developers](https://github.com/letsEstel/teahouse/blob/main/docs/DEVELOP.md) (in Chinese). Start with `core/`: it is the smallest part and matters most.
 
 If you lose track of what a piece of code is for, come back to this page and find its place in the diagram.

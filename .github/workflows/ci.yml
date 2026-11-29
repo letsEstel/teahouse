@@ -27,6 +27,9 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
+      - name: Book excerpts match the code
+        run: python3 scripts/check-book.py
+
       - name: Rust toolchain
         run: |
           rustup toolchain install stable --profile minimal --component clippy,rustfmt

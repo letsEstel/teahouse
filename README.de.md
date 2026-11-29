@@ -51,7 +51,7 @@ Das Teehaus befindet sich in einer frühen Testphase. Es läuft auf Android und 
 
 **Einem Teehaus beitreten:** Installiere die App, wähle *Einem Teehaus beitreten* und füge die ganze Einladung ein, die du erhalten hast (`TH-XXXX-XXXX-XXXX-XXXX@Adresse`).
 
-**Ein Teehaus eröffnen:** Installiere ein Relay auf einem Linux-Server, wie in [Ein Relay betreiben](docs/DEPLOY.md) beschrieben, und gib dabei `--found` an. Das Installationsprogramm gibt eine Gründungseinladung aus; wer sie einlöst, wird Wirt.
+**Ein Teehaus eröffnen:** Installiere ein Relay auf einem Linux-Server, wie in [Kapitel 2 des Buchs](docs/zh/02-open.md) (vorerst auf Chinesisch) beschrieben, und gib dabei `--found` an. Das Installationsprogramm gibt eine Gründungseinladung aus; wer sie einlöst, wird Wirt.
 
 **Erst schauen:** Wähle in der App *Erst die Beispiel-Teehäuser ansehen*. Die Beispiele sind erfunden und bleiben auf deinem Gerät.
 
@@ -70,8 +70,8 @@ Automatisch aus dem neuesten Code gebaut:
 
 Die folgenden Dokumente sind derzeit auf Chinesisch.
 
-- [Benutzerhandbuch](docs/USER-GUIDE.md): ein Teehaus benutzen, und Antworten auf häufige Fragen
-- [Ein Relay betreiben](docs/DEPLOY.md): ein Teehaus eröffnen und pflegen
+- [Drei Arten von Plätzen](docs/zh/01-seats.md): wer in einem Raum was darf
+- [Einen Raum eröffnen](docs/zh/02-open.md): ein Server, eine Einladung, das erste Problem
 - [Für Entwickler](docs/DEVELOP.md): der Code, die Gesetze, die das Relay durchsetzt, und die Schnittstellen
 
 ## Lizenz

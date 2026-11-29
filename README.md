@@ -51,7 +51,7 @@ Teahouse is in early testing. It runs on Android and Windows, with a server (the
 
 **To join a teahouse**, install the app, choose *Join a teahouse* and paste the whole invitation you received (`TH-XXXX-XXXX-XXXX-XXXX@address`).
 
-**To open a teahouse**, install a relay on a Linux server as described in [Running a relay](docs/DEPLOY.md), adding `--found`. The installer prints a founding invitation; whoever redeems it becomes the host.
+**To open a teahouse**, install a relay on a Linux server as described in [chapter 2 of the book](docs/zh/02-open.md) (in Chinese for now), adding `--found`. The installer prints a founding invitation; whoever redeems it becomes the host.
 
 **To look first**, choose *Look at the example teahouses first* in the app. The examples are fictional and stay on your device.
 
@@ -70,8 +70,8 @@ Built automatically from the latest code:
 
 The following documents are currently in Chinese.
 
-- [User guide](docs/USER-GUIDE.md): using a teahouse, and answers to common questions
-- [Running a relay](docs/DEPLOY.md): opening and maintaining a teahouse
+- [Three kinds of seat](docs/zh/01-seats.md): who may do what in a room
+- [Opening a room](docs/zh/02-open.md): a server, an invitation, the first problem
 - [For developers](docs/DEVELOP.md): the code, the laws the relay enforces, and the interfaces
 
 ## License

@@ -104,7 +104,7 @@
 
 ## 往下走
 
-- 想用茶馆：[使用说明](https://github.com/letsEstel/teahouse/blob/main/docs/USER-GUIDE.md)。
+- 想用茶馆：[书的第 1 章](https://github.com/letsEstel/teahouse/blob/main/docs/zh/01-seats.md)。
 - 想读代码：[开发者入口](https://github.com/letsEstel/teahouse/blob/main/docs/DEVELOP.md)。从 `core/` 开始，它最小，也最要紧。
 
 往下读的时候，如果忘了某段代码是干什么的，回到这一页找到它在图上的位置。
