@@ -17,7 +17,7 @@
 //   tauri —— 打包后 invoke('<命令名>', 参数)（./tauri.ts）
 ```
 
-界面的每一处都只调用 `call('note', {...})` 这样的一个函数。这个函数后面可以接三种东西：
+页面读数据用 `api('problem', {...})`，写用 `write('note', {...})`；两个都只是把命令交给同一个 `backend.call`。`backend` 后面可以接三种东西：
 
 | 后端 | 什么时候用 | 数据从哪里来 |
 |---|---|---|
@@ -76,7 +76,7 @@ npm run dev
 
 打开 `http://localhost:5173`，没有设 `VITE_BACKEND`，浏览器里默认用 `fake` 后端。地址形如 `#/wutong/house`，把 `wutong` 换成 `kant`、`family`、`startup`、`band`、`lab`，就是另外几个茶摊子。
 
-**结果**：不装任何服务器，每一个页面都点得开。`views/` 里任何一个文件搜 `call(`，看到的命令名都能在 `client/src/lib.rs` 里找到同名的命令。
+**结果**：不装任何服务器，每一个页面都点得开。`views/` 里任何一个文件搜 `api(` 和 `write(`，看到的命令名都能在 `client/src/lib.rs` 里找到同名的命令。
 
 ## 小结
 
@@ -84,6 +84,6 @@ npm run dev
 
 **一句话**：界面只说"做什么"，从不说"怎么做"。
 
-**一段话**：界面会天天改，规则不能跟着变（前提）。所以界面和引擎之间只有一个函数 `call(命令, 参数)`，后面可以接假数据、本机 HTTP 或同一进程里的引擎，三者一字不差；外壳只是把命令原样转交（设计）。于是页面可以先用假数据调好再接上真包厢；界面写错了，坏的只是样子，法则不会因此失守（意味着）。
+**一段话**：界面会天天改，规则不能跟着变（前提）。所以界面和引擎之间只有一个口子 `backend.call(命令, 参数)`，后面可以接假数据、本机 HTTP 或同一进程里的引擎，三者一字不差；外壳只是把命令原样转交（设计）。于是页面可以先用假数据调好再接上真包厢；界面写错了，坏的只是样子，法则不会因此失守（意味着）。
 
-**本章新词**：界面 interface · 后端 backend · `call` · 信封 envelope · Tauri · `invoke` · 外壳 shell · `fake` / `http` / `tauri`
+**本章新词**：界面 interface · 后端 backend · `api` / `write` / `backend.call` · 信封 envelope · Tauri · `invoke` · 外壳 shell · `fake` / `http` / `tauri`
