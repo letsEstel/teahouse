@@ -95,4 +95,4 @@ pub fn may_write_on_main(role: Role, path: &str) -> bool {
 
 **一段话**：一群人办事，需要有人能拍板，又不能让拍板的人独占一切（前提）。所以包厢有三种座位：东家什么都能改，伙计管日常内容、东家不在时继承包厢，客人只能留言和提案；这套界限由服务器检查，不靠自觉（设计）。于是一间包厢既有主人，又不会因为主人离开而消失；客人的每个想法都有地方放，也都有人对它负责（意味着）。
 
-**本章新词**：包厢 · 东家 host · 伙计 steward · 客人 guest · 座位表 seating chart · 问题 problem · 成果 work · 留言 post · 提案 proposal · 采纳 adopt · 继承 succession
+**本章新词**：包厢 · 东家 host · 伙计 steward · 客人 guest · 座位表 seating chart · 问题 problem · 成果 result · 留言 post · 提案 proposal · 采纳 adopt · 继承 succession

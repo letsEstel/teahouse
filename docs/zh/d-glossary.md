@@ -20,7 +20,7 @@
 | 座位 | seat | Platz | `[[member]]` |
 | 编号 | member id | Kennung | `id` |
 | 问题 | problem | Problem | `problems/<编号>-*.md`、`Problem:` |
-| 成果 | work | Ergebnis | `works/` |
+| 成果 | result | Ergebnis | `works/` |
 | 留言 | post | Beitrag | `talk/` |
 | 公告 | notice | Aushang | `board/` |
 | 提案 | proposal | Vorschlag | `refs/proposals/<编号>/<名字>` |
