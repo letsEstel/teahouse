@@ -91,7 +91,7 @@ pub fn is_reserved_lookalike(path: &str) -> bool {
 
 最后一条 `Problem:` 是整个包厢的骨架：任何一笔都要说出自己面向哪个问题。说不出来的提交，连东家的也被拒绝（第 1 章演示的第 8 步）。
 
-## 试一试
+## 练习
 
 打开 `core/src/rules.rs`，找到 `may_write_on_main`（第 1 章读过）下面的测试：
 
@@ -103,9 +103,9 @@ pub fn is_reserved_lookalike(path: &str) -> bool {
         assert!(!may_write_on_main(Role::Steward, "worksX/a"));
 ```
 
-照着它的样子，自己加一行：伙计能不能写 `board/2026-12-01.md`？先在纸上写下你的答案，再加一行 `assert!(may_write_on_main(Role::Steward, "board/2026-12-01.md"));`，运行 `cargo test -p teahouse-core`。
+伙计能不能写 `board/2026-12-01.md`？照这个样子加一行 `assert!(may_write_on_main(Role::Steward, "board/2026-12-01.md"));`，再运行 `cargo test -p teahouse-core`。
 
-做对了的样子：你写下的答案和测试结果一致。再试一行 `worksX/a` 为什么不行，说出 `path.len() > d.len()` 以外的另一个原因（提示：`starts_with("works/")` 要求后面有斜杠）。
+**结果**：测试通过：`board/` 在伙计的白名单里。上面的 `worksX/a` 不行，是因为它不在 `works/` 里面：`starts_with("works/")` 要求 `works` 后面紧跟一个斜杠；`path.len() > d.len()` 防的是另一种情况，即 `works/` 这个文件夹本身。
 
 ## 小结
 

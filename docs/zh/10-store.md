@@ -104,7 +104,7 @@
 
 有些事 relay 看不到，只在 sshd 自己的日志里（`journalctl -u ssh`）：端口转发的尝试，以及用 `authorized_keys` 文件接法时陌生钥匙的登录失败。
 
-## 试一试
+## 练习
 
 在一个装了 git 的电脑上，重做本章开头的实验：
 
@@ -116,7 +116,7 @@ git rm -q photo.jpg && git commit -qm "delete photo"
 cd .. && git clone -q --no-local t t2 && du -sh t2/.git
 ```
 
-做对了的样子：`du` 打印的大约是 5.0M，而 `t2` 里只有 `a.md`。你刚刚亲眼看到：git 的"删除"只是在历史末尾加一笔，以前的每一笔都还在。
+**结果**：`du` 打印的大约是 5.0M，而 `t2` 里只有 `a.md`。git 的"删除"只是在历史末尾加一笔，以前的每一笔都还在。
 
 ## 小结
 

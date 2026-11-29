@@ -90,7 +90,7 @@
 
 这两条都要改邀请的格式，属于茶馆协议本身。
 
-## 试一试
+## 练习
 
 在已经入座的电脑上：
 
@@ -104,13 +104,13 @@ cat ~/.local/share/teahouse/known_hosts
 ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub
 ```
 
-做对了的样子：把本机那一行的十六进制换成 `ssh-keygen` 的写法，
+**结果**：把本机那一行的十六进制换成 `ssh-keygen` 的写法，
 
 ```sh
 awk '{print $2}' ~/.local/share/teahouse/known_hosts | xxd -r -p | base64 | tr -d '='
 ```
 
-打出来的和服务器上 `SHA256:` 后面那一段一样。你刚刚亲手做了一次"人认店"。
+打出来的和服务器上 `SHA256:` 后面那一段一样。这就是"人认店"。
 
 ## 小结
 

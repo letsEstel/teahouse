@@ -110,7 +110,7 @@ fn command(root: &Root, key: &PublicKey, words: Vec<String>, restricted: bool) -
 
 **为什么这样写**：每一行钥匙前面已经有 `restrict`，这里又写一遍，叫纵深防御：两道里有一道写错了，另一道还挡着。`scripts/sshd-test.sh` 专门测过：把这些设置全部拿掉，只靠 `restrict`，转发照样被拒。
 
-## 试一试
+## 练习
 
 在一台装了茶屋的服务器上，用一个有座位的设备钥匙：
 
@@ -119,7 +119,7 @@ ssh -T teahouse@203.0.113.7
 ssh teahouse@203.0.113.7
 ```
 
-做对了的样子：第一条打印你坐在哪几间包厢里、坐什么位子。第二条（不带 `-T`）先打印一行 `PTY allocation request failed on channel 0`：这是因为 relay 从不给终端，这一行无害；后面的内容和第一条一样。然后在服务器上看 `/var/lib/teahouse/log/audit.log` 的最后两行，都是 `shell.info`。
+**结果**：第一条打印你坐在哪几间包厢里、坐什么位子。第二条（不带 `-T`）先打印一行 `PTY allocation request failed on channel 0`：这是因为 relay 从不给终端，这一行无害；后面的内容和第一条一样。然后在服务器上看 `/var/lib/teahouse/log/audit.log` 的最后两行，都是 `shell.info`。
 
 开发者可以不用 sshd：`teahouse-relay --root <目录> local-ssh` 读一个文件夹里的公钥，代替 sshd 运行同一个强制命令，`scripts/demo.sh` 就是这样跑的。它不检查任何身份，**只能在自己电脑上用**。
 

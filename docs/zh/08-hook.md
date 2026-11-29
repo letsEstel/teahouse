@@ -100,7 +100,7 @@ pub fn check_update(cx: &Context<'_>, u: &Update) -> Result<Vec<String>> {
 
 反过来的写法叫失败即放行：出错了就当没事。它在别处有时是对的（防火墙坏了不该让整栋楼断电），在这里不对：判错了一次放行，一个客人就成了东家，而且永远写进了历史。
 
-## 试一试
+## 练习
 
 `relay/tests/e2e.rs` 用真的 git 驱动整条路，覆盖法则里的每一条，包括攻击：自我提升、改了又改回去的座位表、恶意合并、通过伙计采纳客人对座位表的修改、强推、删除 `main`、在一个好分支旁边夹带一个坏分支、16 个座位、两个东家、冒充路径、被移除的成员、绕过 shell 的推送、并发推送。
 
@@ -108,7 +108,7 @@ pub fn check_update(cx: &Context<'_>, u: &Update) -> Result<Vec<String>> {
 cargo test -p teahouse-relay --test e2e
 ```
 
-做对了的样子：全部通过。然后在 `e2e.rs` 里读 `steward_cannot_sneak_a_change_in_and_out_again`：它推两个提交，第一个改座位表，第二个改回去，期望被拒。把第二个提交那两行删掉，再跑一次，它仍然通过，因为拒绝的理由本来就在第一个提交上。说清楚为什么，就读懂了"一个提交一个提交地看"。
+**结果**：全部通过。然后在 `e2e.rs` 里读 `steward_cannot_sneak_a_change_in_and_out_again`：它推两个提交，第一个改座位表，第二个改回去，期望被拒。把第二个提交那两行删掉，再跑一次，它仍然通过，因为拒绝的理由本来就在第一个提交上：这就是"一个提交一个提交地看"。
 
 ## 小结
 

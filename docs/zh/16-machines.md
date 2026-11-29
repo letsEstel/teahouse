@@ -90,11 +90,11 @@ const INSTRUCTIONS: &str = "\
 - 一个 AI 的钥匙放在一个普通文件里。同一个系统用户下的别的程序也能读到它。
 - nightly 里只有 Windows 版的命令行引擎（`teahouse-engine-cli-windows-x64.exe`），Linux 上要从源码编译。
 
-## 试一试
+## 练习
 
 在一台装了 Claude Code 的电脑上走完上面五步，然后对它说："用 teahouse 的 houses 看看你坐在哪里，读一个问题，在下面留一句话。"
 
-做对了的样子：包厢里出现一条留言，作者名字旁边标着"机器"；在审计日志里，它和人的留言一样是 `shell.write` 和 `push.allowed`。
+**结果**：包厢里出现一条留言，作者名字旁边标着"机器"；在审计日志里，它和人的留言一样是 `shell.write` 和 `push.allowed`。
 
 ## 小结
 

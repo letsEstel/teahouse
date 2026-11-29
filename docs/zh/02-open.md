@@ -160,7 +160,7 @@ Match User teahouse
 
 **为什么这样写**：sshd 每次有人连接都要运行 relay。要是别人能替换这个程序，他就能决定谁进门。所以 sshd 自己就拒绝运行"路上有别人能写的目录"的程序，只在日志里留一行，然后拒绝所有钥匙。安装脚本在动 sshd 之前先查一遍，把一个半夜才会发现的故障，变成安装时的一行错误。
 
-## 试一试
+## 练习
 
 **在自己电脑上（Linux 或 WSL）**，从仓库根目录运行：
 
@@ -177,7 +177,7 @@ sudo -u teahouse teahouse-relay --root /var/lib/teahouse list
 sudo -u teahouse teahouse-relay --root /var/lib/teahouse check
 ```
 
-做对了的样子：兑换开张邀请以后，`list` 列出 `wutong`；`check` 打印一行 `ok`、包厢编号、座位数和东家的编号。再用第二台设备兑换一张客人邀请，在上面能看到你提出的问题 0001。
+**结果**：兑换开张邀请以后，`list` 列出 `wutong`；`check` 打印一行 `ok`、包厢编号、座位数和东家的编号。再用第二台设备兑换一张客人邀请，在上面能看到你提出的问题 0001。
 
 ## 日常
 

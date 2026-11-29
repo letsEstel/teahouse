@@ -87,7 +87,7 @@ Invite: JD9S
 - 开张的那个提交、继承的那个提交，和上面不一样：作者和提交者都写成东家（或继承人），邮箱是 `<编号>@teahouse.invalid`，**没有签名**。法则第 13 条和旧的 RELAY.md 都说它们"由 relay 的钥匙签名"，这和代码不符：我在测试 relay 上开张、继承各做了一次，两个提交都没有签名。这一条要么改代码，要么改法则的措辞，附录 E 里记着。
 - 第一次连接时对茶屋的盲信（第 14 章）。邀请码里只有地址，没有茶屋主机钥匙的指纹。
 
-## 试一试
+## 练习
 
 在服务器上，作为东家，在 App 里生成一张邀请，然后：
 
@@ -96,7 +96,7 @@ sudo ls /var/lib/teahouse/invites/wutong/
 sudo cat /var/lib/teahouse/invites/wutong/*.inv
 ```
 
-做对了的样子：文件名是 64 位十六进制，内容里能找到你邀请码的前四位，却找不到后面十二位。再用 Python 验一遍文件名：
+**结果**：文件名是 64 位十六进制，内容里能找到你邀请码的前四位，却找不到后面十二位。再用 Python 验一遍文件名：
 
 ```sh
 python3 -c "import hashlib; print(hashlib.sha256(b'teahouse-invite:' + b'把邀请码去掉 TH- 和连字符').hexdigest())"

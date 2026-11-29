@@ -123,7 +123,7 @@ key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIQ+fVB/NtWS4vKtRKxWqjZeVSk+pJW+chz1l
 
 **为什么这样写**：原来的东家没有被删掉，而是留在客人的位子上。这样继承以后，他的身份、他写过的东西、他被谁请进来的，都还在历史里；他回来了，还能坐下。
 
-## 试一试
+## 练习
 
 在仓库根目录运行：
 
@@ -131,7 +131,7 @@ key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIQ+fVB/NtWS4vKtRKxWqjZeVSk+pJW+chz1l
 cargo test -p teahouse-core
 ```
 
-做对了的样子：最后一行是 `test result: ok. 27 passed`。然后打开 `core/src/toml.rs`，找到测试 `rejects_what_it_does_not_understand`，往它的列表里加一行你觉得"看起来没问题"的 TOML，例如 `name = 'x'`，再跑一次。测试仍然通过，说明解析器拒绝了它。
+**结果**：最后一行是 `test result: ok. 27 passed`。其中的测试 `rejects_what_it_does_not_understand`（在 `core/src/toml.rs` 里）列着十几行 TOML，比如 `a = 'lit'`、`a = [1, 2]`、`a.b = 1`，在普通的 TOML 里都合法，在这里每一行都必须被拒绝；往列表里再加一行冷门的写法，测试照样通过。
 
 ## 小结
 

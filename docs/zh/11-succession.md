@@ -72,7 +72,7 @@ teahouse-relay --root /var/lib/teahouse adopt wutong --from ~/clones/wutong --ke
 3. **继承提交没有签名。** 作者和提交者都写成伙计，邮箱是 `<编号>@teahouse.invalid`（第 9 章"现在还不行的"）。
 4. **换了茶屋，主机钥匙就变了。** 每台设备都会报"主机钥匙变了"，现在没有安全的办法告诉大家这是正常的搬家（第 14 章）。
 
-## 试一试
+## 练习
 
 运行 `./scripts/demo.sh`，读第 10 步。然后保留演示目录再跑一次：
 
@@ -82,7 +82,7 @@ KEEP=1 ./scripts/demo.sh
 
 脚本最后一行会写"目录保留在 …"，那个目录里的 `relay/` 是旧茶屋，`relay2/` 是新茶屋。
 
-做对了的样子：在两个茶屋的 `houses/wutong.git` 里各运行一次 `git log --format=%h main`，新茶屋的输出比旧茶屋多出最上面一行，下面的每一行都一模一样。
+**结果**：在两个茶屋的 `houses/wutong.git` 里各运行一次 `git log --format=%h main`，新茶屋的输出比旧茶屋多出最上面一行，下面的每一行都一模一样。
 
 ## 小结
 
