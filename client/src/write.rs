@@ -1298,7 +1298,7 @@ impl<'c> Writer<'c> {
         let base_tree = repo.find_commit(base)?.tree()?;
         let theirs_tree = theirs.tree()?;
         let diff = repo.diff_tree_to_tree(Some(&base_tree), Some(&theirs_tree), None)?;
-        // 座位表和茶馆设置只归老板（法则第 8、9 条）：伙计采纳这样的提案，Relay 会拒绝，这里先说清楚
+        // 座位表和茶馆设置只归东家（法则第 8、9 条）：伙计采纳这样的提案，Relay 会拒绝，这里先说清楚
         if self.role() == Role::Steward
             && (p.problem == "meta"
                 || diff.deltas().any(|d| {
@@ -1396,7 +1396,7 @@ impl<'c> Writer<'c> {
         } else {
             "meta".into()
         };
-        // 新问题的提案还没有问题可面向，这条记录只能写 Problem: meta，而 meta 只有老板能用（法则第 8 条）
+        // 新问题的提案还没有问题可面向，这条记录只能写 Problem: meta，而 meta 只有东家能用（法则第 8 条）
         if problem == "meta" && self.role() == Role::Steward {
             return Err(Error::new(
                 Code::Forbidden,

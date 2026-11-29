@@ -76,7 +76,7 @@ const langs = ['zh', 'en', 'de']
 const keep = (s, w, lang) =>
   fullSet || (s.save && ((w === (s.saveAt ?? 1366) && lang === 'zh') || (s.saveDe && w === 1366 && lang === 'de')))
 
-// 康德读书会：茶客修改术语表，然后写理由
+// 康德读书会：客人修改术语表，然后写理由
 const reasons = {
   zh: '我们以李秋零译本为准，统一用“物自身”，“本体”留给 Noumenon。',
   en: 'We read Li Qiuling’s translation, so use 物自身 throughout and keep 本体 for Noumenon.',
@@ -167,7 +167,7 @@ screens.push(
   { name: 'join-pairing', hash: '#/join', act: async (p) => { await p.fill('textarea[name=invite]', pairMsg); await p.waitForTimeout(200) } },
 )
 screens.push({ name: 'wutong-devices-phone', hash: '#/wutong/devices', widths: [390], act: async (p) => { await p.click('.ask .primary'); await p.waitForTimeout(300) } })
-// 第 12 轮：问题的状态和负责人（老板、伙计）；修改问题（茶客是提议修改）
+// 第 12 轮：问题的状态和负责人（东家、伙计）；修改问题（客人是提议修改）
 const editProblem = async (p) => { await p.click('header button.edit'); await p.waitForTimeout(200) }
 screens.push(
   { name: 'wutong-problem-owner', hash: '#/wutong/problem/0002', act: async (p) => { await p.selectOption('#owner', { index: 2 }); await p.waitForTimeout(400) } },
@@ -209,7 +209,7 @@ screens.push(
   { name: 'wutong-refused-dark', hash: '#/wutong/problem/0001', query: '&fake=refuse', theme: 'dark', only1366: true, act: async (p) => { await p.fill('.talk-write textarea', '我同意，周六我也来帮忙喷编号。'); await p.click('.talk-write button.submit'); await p.waitForTimeout(300) } },
 )
 
-// 第 17 轮：名字归本人（法则第 21 条）——入座预填、自己改名、老板改任何人的名字
+// 第 17 轮：名字归本人（法则第 21 条）——入座预填、自己改名、东家改任何人的名字
 const prefill = async (p) => { await p.fill('#invite', '邀请你坐进茶馆。TH-7KQ2-M9XF-3RDP-WC5L@relay.teahouse.example'); await p.waitForSelector('.seen:has-text("东家"), .seen:has-text("host"), .seen:has-text("Gastgeber")') }
 const openRename = async (p) => { await p.click('.rename-open button'); await p.waitForSelector('.rename') }
 const renameTaken = async (p) => { await openRename(p); await p.fill('.rename input', '周小满') }
@@ -236,7 +236,7 @@ screens.push(
   { name: 'wutong-seat-longname-dark', hash: '#/wutong/house', act: longName, theme: 'dark', widths: [390], save: true, saveAt: 390 },
 )
 
-// 第 22 轮：“你”的方框在三种角色上（0033）：老板是方、伙计是三角、茶客是圆，框都是方的；框不把图形往下推，角上的长名字不压下一格
+// 第 22 轮：“你”的方框在三种角色上（0033）：东家是方、伙计是三角、客人是圆，框都是方的；框不把图形往下推，角上的长名字不压下一格
 for (const [h, role] of [['wutong', 'host'], ['family', 'steward'], ['kant', 'guest']]) {
   screens.push(
     { name: `${h}-seat-you-${role}`, hash: `#/${h}/house`, widths: [1366, 390], save: true },

@@ -39,7 +39,7 @@ export async function prepareFile(file: File): Promise<{ path: string; file: Fil
   }
 }
 
-/** 把选中的图片作为附件加进问题，返回要插进正文的那一行；变成提案（茶客）或失败时返回 null */
+/** 把选中的图片作为附件加进问题，返回要插进正文的那一行；变成提案（客人）或失败时返回 null */
 export async function attachImage(house: string, problem: string, file: File): Promise<string | null> {
   const title = file.name.replace(/\.[^.]+$/, '')
   const staged = await prepareFile(file)

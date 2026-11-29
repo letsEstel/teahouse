@@ -424,7 +424,7 @@ export default {
   'prop.viewRead': 'Lesen',
   'prop.viewDiff': 'Änderungen',
 
-  // 茶客提出的新问题（提案）：编号采纳后才定
+  // 客人提出的新问题（提案）：编号采纳后才定
   'prop.newProblem': 'Ein neues Problem · Nummer bei Annahme',
   'prop.newShort': 'Neu',
 

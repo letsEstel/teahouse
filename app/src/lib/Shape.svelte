@@ -1,6 +1,6 @@
 <script lang="ts">
   import type { Role } from '../api/view'
-  // 老板 = 红方，伙计 = 黄三角（带细墨线），茶客 = 蓝圆，空座 = 墨线圆
+  // 东家 = 红方，伙计 = 黄三角（带细墨线），客人 = 蓝圆，空座 = 墨线圆
   let { role = null, size = 14 }: { role?: Role | null; size?: number } = $props()
 </script>
 

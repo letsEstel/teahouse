@@ -8,7 +8,7 @@
   import { member, type House, type Note } from '../api/view'
   import { t, when, date } from '../i18n/index.svelte'
   // 写下来的话：像信纸上的段落一样排，不做气泡。
-  // 一条留言一个作者，写下不改；老板和伙计可以删除（管理）。
+  // 一条留言一个作者，写下不改；东家和伙计可以删除（管理）。
   // 顺序是进入茶馆的先后（引擎给出）；显示写下的时间 writtenAt。
   // 写下的时间早于前一条的（离线写、晚到的），用灰色小字注明"写于 …"。
   let { house, notes, ondelete }: { house: House; notes: Note[]; ondelete?: (n: Note) => void } = $props()

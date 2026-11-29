@@ -8,7 +8,7 @@
   import { write } from '../api/backend'
   import { t, when } from '../i18n/index.svelte'
 
-  // 公告板：老板和伙计张贴，所有人可以在下面回应。每条公告是 board/ 下的一个文件。
+  // 公告板：东家和伙计张贴，所有人可以在下面回应。每条公告是 board/ 下的一个文件。
   // 写入都走引擎（postNotice / note），写完 refresh() 重新读取茶馆。
   let { house, refresh }: { house: House; refresh: () => void } = $props()
   let me = $derived(self(house))
@@ -22,9 +22,9 @@
     posting = false
     refresh()
   }
-  // 茶客的留言直接写进茶馆；老板和伙计可以删除留言
+  // 客人的留言直接写进茶馆；东家和伙计可以删除留言
   let writeHint = $derived(me.role === 'guest' ? t('write.hintGuest') : '')
-  // 删除留言（老板、伙计）：removeNote，然后重新读取
+  // 删除留言（东家、伙计）：removeNote，然后重新读取
   async function remove(_n: Notice, note: Note) {
     if (await write('removeNote', { house: house.id, id: note.id })) refresh()
   }

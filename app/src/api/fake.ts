@@ -364,8 +364,8 @@ const handlers: Handlers = {
   seat: () => written(),
   // 邀请：给出的是一整串"邀请码@Relay 地址"，粘贴时界面能一并认出地址（已在 PR 里提出）
   invite: () => ok('TH-7KQ2-M9XF-3RDP-WC5L@relay.teahouse.example'),
-  // 入座：假数据里让你作为茶客坐进梧桐里
-  // 假数据：老板在这张邀请里替对方写了名字
+  // 入座：假数据里让你作为客人坐进梧桐里
+  // 假数据：东家在这张邀请里替对方写了名字
   inviteInfo: ({ code }) => ok(code.toUpperCase() === 'TH-7KQ2-M9XF-3RDP-WC5L' ? { name: L({ zh: '林小满', en: 'Lin Xiaoman', de: 'Lin Xiaoman' }) } : {}),
   // 历史被改时的两个选择（0020）：接受就清掉提示；留在旧版本就标上 kept，提示换一种说法
   acceptHistory: () => { const { historyChanged: _, ...rest } = synced; synced = rest; return ok(synced) },

@@ -511,7 +511,7 @@ export default {
   'prop.viewRead': 'Read it',
   'prop.viewDiff': 'See changes',
 
-  // 茶客提出的新问题（提案）：编号采纳后才定
+  // 客人提出的新问题（提案）：编号采纳后才定
   'prop.newProblem': 'A new problem · numbered when adopted',
   'prop.newShort': 'New',
 

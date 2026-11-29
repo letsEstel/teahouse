@@ -387,8 +387,8 @@ fn the_whole_flow_reaches_the_relay_signed() {
     }
 }
 
-/// 伙计当管理员（用户 2026-11-07 定）：采纳、不采纳茶客的提案；
-/// 座位表和 meta 只归老板，引擎先说清楚，不等 Relay 拒绝。
+/// 伙计当管理员（用户 2026-11-07 定）：采纳、不采纳客人的提案；
+/// 座位表和 meta 只归东家，引擎先说清楚，不等 Relay 拒绝。
 #[test]
 fn the_steward_adopts_and_declines() {
     let w = World::new("steward-adopts");

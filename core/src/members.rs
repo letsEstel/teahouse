@@ -2,9 +2,9 @@
 //!
 //! Invariants (说明书 第四节):
 //! 1. 1 ≤ members ≤ 15
-//! 2. exactly one host (老板)
+//! 2. exactly one host (东家)
 //! 3. at most one steward (伙计)
-//! 4. everyone else is a guest (茶客)
+//! 4. everyone else is a guest (客人)
 //! 5. member ids and keys are unique
 //! 6. `kind = "machine"` marks a machine (an AI, a CI job, a script); it is a
 //!    label, not a rank (any role), and `agent` appears only on machines
@@ -30,11 +30,11 @@ pub const MAX_DEVICES: usize = 5;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 pub enum Role {
-    /// 老板 — full write access, merges proposals, manages seats.
+    /// 东家 — full write access, merges proposals, manages seats.
     Host,
     /// 伙计 — writes problems/works/board directly; designated heir.
     Steward,
-    /// 茶客 — reads everything, writes only proposals.
+    /// 客人 — reads everything, writes only proposals.
     Guest,
 }
 

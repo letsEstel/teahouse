@@ -76,7 +76,7 @@
     openUrl(url).catch(() => {})
   }
 
-  // ---- 编辑：成果文件（文档、方案、表格）在这里直接改；茶客的改动变成提案 ----
+  // ---- 编辑：成果文件（文档、方案、表格）在这里直接改；客人的改动变成提案 ----
   let editing = $state(false)
   let draftBusy = $state(false)
   let draft = $state('')

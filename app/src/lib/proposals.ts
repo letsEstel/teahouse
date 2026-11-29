@@ -24,10 +24,10 @@ export function proposalAct(p: Proposal): { act: ProposalAct; more: number } {
   return { act, more: Math.max(0, p.files.length - 1) }
 }
 
-/** 茶客提出的新问题：编号是在茶客自己的副本里取的，采纳前不在正本上，采纳时可能改号 */
+/** 客人提出的新问题：编号是在客人自己的副本里取的，采纳前不在正本上，采纳时可能改号 */
 export const isNewProblem = (p: Proposal) => p.files.some((f) => f.change === 'add' && f.path.startsWith('problems/'))
 
-/** 改座位表或茶馆设置（Problem: meta）的提案只有老板能决定（法则第 8、9 条） */
+/** 改座位表或茶馆设置（Problem: meta）的提案只有东家能决定（法则第 8、9 条） */
 export const hostOnly = (p: Proposal) => p.problem === 'meta' || p.files.some((f) => f.path.startsWith('.teahouse/'))
 
 /** 伙计暂时不能“不采纳”的：这条记录要写 Problem: meta（新问题、茶馆设置） */

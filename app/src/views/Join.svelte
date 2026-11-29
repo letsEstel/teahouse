@@ -7,7 +7,7 @@
   // 同一个框也接受配对码（DEVICES.md）：从自己另一台设备上拿来的码，这台设备坐进同一个座位。
   // 两种码长得一样，Relay 才分得出来；但第 02 步问的不一样——邀请问"你叫什么"，配对码问"这台设备叫什么"。
   // 所以：粘贴的文字里写着"配对码"（"添加一台设备"复制出来的就是这样一句话）时自动切换，也可以手动勾选。
-  // 老板发来的邀请是一整串"邀请码@Relay 地址"；也认得整段聊天消息里夹着的邀请码和 teahouse:// 链接。
+  // 东家发来的邀请是一整串"邀请码@Relay 地址"；也认得整段聊天消息里夹着的邀请码和 teahouse:// 链接。
   // 界面上不出现"密钥"：这台设备会自动生成一把只属于你的钥匙，由引擎处理。
   let { houses, onjoined }: { houses: HouseSummary[]; onjoined: (s: HouseSummary) => void } = $props()
 
@@ -38,7 +38,7 @@
     guessed = true
     name = t(/Android|iPhone|iPad/i.test(navigator.userAgent) ? 'join.guessPhone' : 'join.guessComputer')
   })
-  // 老板写的名字只是预填（法则第 21 条）：名字框先填好，本人可以改，以本人确认的为准。
+  // 东家写的名字只是预填（法则第 21 条）：名字框先填好，本人可以改，以本人确认的为准。
   // 一张邀请只问一次；手填地址要等填完才问，因为猜错的次数算进 Relay 的限速。
   // 还没升级的 Relay 不认这个命令，那就和以前一样空着。
   let nameTouched = $state(false)

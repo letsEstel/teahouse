@@ -927,7 +927,7 @@ fn post_receive_refreshes_authorized_keys_when_seats_change() {
         ".teahouse/members.toml",
         &w.members_toml(&[("chenli", "host", 1)]),
     );
-    w.commit(&host, "只剩老板\n\nProblem: meta");
+    w.commit(&host, "只剩东家\n\nProblem: meta");
     w.push_ok(&host, &["main"]);
     assert_eq!(
         fs::read_to_string(&ak)

@@ -1,4 +1,4 @@
-// 三人创业团队：三个人给小餐馆做记账工具，外加一位 AI 茶客帮忙整理和起草。当前用户是伙计。
+// 三人创业团队：三个人给小餐馆做记账工具，外加一位 AI 客人帮忙整理和起草。当前用户是伙计。
 import type { House } from './types'
 
 const pricing = { zh: '定价表', en: 'Price list', de: 'Preisliste' }

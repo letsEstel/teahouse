@@ -30,19 +30,19 @@
   let list = $derived(filter === 'all' ? house.problems : house.problems.filter((p) => p.status === filter))
   // 新问题的提案不算在同号的问题上：它的编号采纳时可能会改（0028）
   const pending = (id: string) => house.proposals.filter((p) => p.problem === id && !isNewProblem(p)).length
-  // 茶客提出、还没采纳的新问题：显示在列表里，标“待采纳”，点进去是提案
+  // 客人提出、还没采纳的新问题：显示在列表里，标“待采纳”，点进去是提案
   let waiting = $derived(house.proposals.filter(isNewProblem))
   const newTitle = (q: Proposal) => q.title.replace(/^提出问题：|^Open problem: /, '')
   const n = (s: 'all' | Status) => (s === 'all' ? house.problems.length : house.problems.filter((p) => p.status === s).length)
 
-  // 茶客不能直接写问题，只能提议
+  // 客人不能直接写问题，只能提议
   let action = $derived(
     me.role === 'guest'
       ? { label: t('act.suggestProblem'), hint: t('act.suggestProblemHint'), href: `#/${house.id}/propose/new` }
       : { label: t('act.newProblem'), hint: t('act.newProblemHint'), href: undefined }
   )
 
-  // 提出问题（老板、伙计）：标题 + 正文。正文里第一个 "## " 之前是摘要，之后每个 "## 小标题" 是一节。
+  // 提出问题（东家、伙计）：标题 + 正文。正文里第一个 "## " 之前是摘要，之后每个 "## 小标题" 是一节。
   // 走引擎的 openProblem { house, title, body }，成功后跳到新问题的页面。
   // #/<茶馆>/problems/new：直接打开（座位页上伙计的"提出问题"按钮）
   // 页面随地址重建，只取一次初始值就够了

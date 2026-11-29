@@ -55,7 +55,7 @@
 
   let action = $derived(me.role === 'guest' ? { hint: t('act.proposeWorkHint') } : { hint: t('act.addWorkHint') })
 
-  // 添加成果：写一份文档（编辑器），或从手机的文件选择器加入图片、附件。茶客的会自动变成提案。
+  // 添加成果：写一份文档（编辑器），或从手机的文件选择器加入图片、附件。客人的会自动变成提案。
   let composing = $state(false)
   let docBusy = $state(false)
   let newTitle = $state('')
@@ -114,17 +114,17 @@
     openUrl(url).catch(() => {})
   }
 
-  // 问题下的讨论：留言直接写进茶馆（茶客也一样）
+  // 问题下的讨论：留言直接写进茶馆（客人也一样）
   async function write(text: string, _title: string, attachments: NoteAttachment[]) {
     if (!(await send('note', { house: house.id, problem: id, text, attachments: attachments.length ? attachments : undefined }))) return false
     await load()
   }
-  // 删除留言（老板、伙计）：removeNote，然后重新读取
+  // 删除留言（东家、伙计）：removeNote，然后重新读取
   async function remove(n: Note) {
     if (await send('removeNote', { house: house.id, id: n.id })) await load()
   }
 
-  // 状态和负责人（老板、伙计）：setStatus，点一下就写进茶馆
+  // 状态和负责人（东家、伙计）：setStatus，点一下就写进茶馆
   let canManage = $derived(me.role !== 'guest')
   let owner = $derived(p?.owner ? member(house, p.owner) : null)
   async function setStatus(status: Problem['status'], ownerId = p?.owner ?? '') {
@@ -132,7 +132,7 @@
     if (await send('setStatus', { house: house.id, problem: id, status, owner: ownerId })) { await load(); refresh?.() }
   }
 
-  // 修改问题本身：标题和说明（updateProblem）；状态、负责人不变。茶客的修改自动变成提案
+  // 修改问题本身：标题和说明（updateProblem）；状态、负责人不变。客人的修改自动变成提案
   let editing = $state(false)
   let editBusy = $state(false)
   let editTitle = $state('')

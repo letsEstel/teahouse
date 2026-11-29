@@ -143,7 +143,7 @@ export interface Commands {
 
   openProblem: [HouseArg & { title: string; body: { heading: string; text: string }[] }, WriteResult]
   setStatus: [HouseArg & { problem: string; status: Status; owner?: string }, WriteResult]
-  /** text = frontmatter 之后的整段 Markdown（摘要和 ## 各节）；状态、负责人不变。茶客的自动变成提案 */
+  /** text = frontmatter 之后的整段 Markdown（摘要和 ## 各节）；状态、负责人不变。客人的自动变成提案 */
   updateProblem: [HouseArg & { problem: string; title?: string; text?: string }, WriteResult]
   /** 链接成果：kind = link，带 url（http/https）和可选的 note；text 是说明 */
   addWork: [HouseArg & { problem: string; kind: WorkKind; title: string; text?: string; fromPath?: string; url?: string; note?: string }, WriteResult]
@@ -152,7 +152,7 @@ export interface Commands {
   note: [HouseArg & { problem?: string; notice?: string; proposal?: string; text: string; attachments?: NoteAttachment[] }, WriteResult]
   removeNote: [HouseArg & { id: string }, WriteResult]
   postNotice: [HouseArg & { title: string; text: string }, WriteResult]
-  /** notice = 公告名或路径；茶客的自动变成提案 */
+  /** notice = 公告名或路径；客人的自动变成提案 */
   updateNotice: [HouseArg & { notice: string; title?: string; text?: string }, WriteResult]
   propose: [HouseArg & { problem: string; title: string; reason?: string; changes: Change[] }, WriteResult]
   withdraw: [HouseArg & { proposal: string }, WriteResult]
@@ -160,11 +160,11 @@ export interface Commands {
   decline: [HouseArg & { proposal: string; reason?: string }, WriteResult]
   seat: [HouseArg & { remove?: string; role?: { id: string; role: Role } }, WriteResult]
   invite: [HouseArg & { role?: Role; name?: string; days?: number; kind?: 'human' | 'machine'; agent?: string }, string]
-  /** 老板在邀请里预填的名字（配对码则是新设备的名字）；不消耗邀请，猜错计入和 redeem 相同的限速 */
+  /** 东家在邀请里预填的名字（配对码则是新设备的名字）；不消耗邀请，猜错计入和 redeem 相同的限速 */
   inviteInfo: [{ relay?: string; code: string }, { name?: string }]
   /** name 不写就用邀请里的名字 */
   redeem: [{ relay: string; code: string; name?: string }, HouseSummary]
-  /** 名字归本人（法则第 21 条）：不写 member 是改自己，老板可以改任何人。id 不变，重名返回 relay_refused；返回成员 id */
+  /** 名字归本人（法则第 21 条）：不写 member 是改自己，东家可以改任何人。id 不变，重名返回 relay_refused；返回成员 id */
   rename: [HouseArg & { name: string; member?: string }, string]
   /** 配对码 TH-…@relay：10 分钟、一次，对这台设备在该 Relay 上的所有茶馆有效。name = 新设备的名字 */
   pair: [{ house?: string; name?: string }, string]
