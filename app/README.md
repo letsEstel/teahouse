@@ -50,7 +50,7 @@ URL 参数：`?lang=zh|en|de` 指定语言（否则用上次的选择或系统�
 
 ## 数据从哪里来（CLIENT-API 第 7 节第 1 步）
 
-界面只通过 `src/api/backend.ts` 里的 `api(命令名, 参数)` 读写数据，命令和数据模型照 `docs/CLIENT-API.md`（类型在 `src/api/types.ts`）。
+界面只通过 `src/api/backend.ts` 里的 `call(命令名, 参数)` 读写数据，命令见 `docs/zh/b-commands.md`，数据模型在 `client/src/model.rs`（界面里的类型在 `src/api/types.ts`）。
 现在接的是 `FakeBackend`（`src/api/fake.ts`）：把 `src/data/` 里的六间示例茶馆包装成合同的形状，档案里的文件原文按第 1 节的格式生成。
 第 4 步换成 `TauriBackend`；界面代码不用改。
 
