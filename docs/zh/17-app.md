@@ -38,7 +38,7 @@
 <!-- 摘自 app/src-tauri/src/lib.rs -->
 ```rust
 //! The interface calls `invoke('<command>', args)` with the command names of
-//! docs/zh/b-commands.md One raw invoke handler hands every such call to
+//! docs/zh/b-commands.md. One raw invoke handler hands every such call to
 //! `Client::call`, which answers with the §4 envelope (`{ok, data}` or
 //! `{ok: false, error}`); the shell passes it through unchanged. Git work can
 //! take a while, so each call runs on its own thread instead of the UI loop.
