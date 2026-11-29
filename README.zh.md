@@ -1,7 +1,5 @@
 # 茶馆
 
-*Architecture No. 1 in Rust, Op. 1*
-
 <p align="center">
   <img src="docs/screenshots/zh/1-seats.jpg" alt="座位：梧桐里三号院，一间邻里包厢（示例数据）" width="49%">
   <img src="docs/screenshots/zh/2-notices.jpg" alt="公告板和回应（示例数据）" width="49%">
@@ -13,8 +11,6 @@
   <img src="docs/screenshots/zh/4-phone-band.jpg" alt="手机：旧鞋带乐队的座位" width="32%">
   <img src="docs/screenshots/zh/5-phone-lab.jpg" alt="手机：液滴论文小组的一个问题" width="32%">
 </p>
-
-v0.1 · *Anji*（安吉白茶）
 
 [English](README.md) · **中文** · [Deutsch](README.de.md)
 
