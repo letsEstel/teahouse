@@ -884,7 +884,7 @@ fn authorized_keys_are_locked_down() {
     }
     let one = w.relay_ok(&["authorized-keys", "--key", key_for(3).blob_b64()]);
     assert_eq!(one.lines().count(), 1);
-    // A key with no seat anywhere may only redeem an invitation (INVITE.md
+    // A key with no seat anywhere may only redeem an invitation (docs/zh/09-invite.md
     // rule 6); the full list (authorized_keys files) never includes it.
     let stranger = w.relay_ok(&["authorized-keys", "--key", key_for(99).blob_b64()]);
     let lines: Vec<&str> = stranger.lines().collect();
@@ -2438,7 +2438,7 @@ fn invitations_can_seat_an_ai_in_any_role() {
     assert!(o.status.success(), "{}", s(&o));
     let m = w.chart();
     let ai = m.members.iter().find(|x| x.key == k).unwrap();
-    assert_eq!(ai.id, "ai-2", "AI ids carry ai- (docs/MCP.md)");
+    assert_eq!(ai.id, "ai-2", "AI ids carry ai- (docs/zh/16-machines.md)");
     assert_eq!(
         (ai.kind, ai.role, ai.agent.as_deref()),
         (teahouse_core::Kind::Ai, Role::Guest, Some("Claude Code"))

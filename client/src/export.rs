@@ -1,4 +1,4 @@
-//! `export` (CLIENT-API.md §4): the whole teahouse, for keeping or for
+//! `export` (docs/zh/b-commands.md): the whole teahouse, for keeping or for
 //! taking elsewhere, in a folder:
 //!
 //! ```text

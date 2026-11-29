@@ -1,4 +1,4 @@
-//! Synchronising a local clone with its relay (CLIENT-API.md §4 "同步").
+//! Synchronising a local clone with its relay (docs/zh/b-commands.md "同步").
 //!
 //! Remote-tracking refs remember what the relay had at the last sync:
 //! `refs/remotes/origin/main` and `refs/remotes/origin/proposals/*`. A sync
@@ -340,7 +340,7 @@ impl Link<'_> {
                 set_ref(repo, &local_ref, new)?;
             } else if let (Some(l), Some(_)) = (loc, new.filter(|n| Some(*n) != old)) {
                 // Changed here and, meanwhile, at the relay too: another of
-                // my devices reworked the same proposal (docs/DEVICES.md §5).
+                // my devices reworked the same proposal (docs/zh/09-invite.md).
                 // Never force over it: this device's version becomes a
                 // proposal of its own, and the relay's is kept as it is.
                 let alt = format!("{name}-{}", crate::write::suffix());

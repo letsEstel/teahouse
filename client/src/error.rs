@@ -1,4 +1,4 @@
-//! The engine's errors: `ApiError` of CLIENT-API.md §5.
+//! The engine's errors: `ApiError` of docs/zh/b-commands.md
 
 use serde::Serialize;
 use std::collections::BTreeMap;

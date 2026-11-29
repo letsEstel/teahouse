@@ -26,7 +26,7 @@ pub enum Endpoint {
 impl Endpoint {
     /// From a relay address as people write it (`[user@]host[:port]`,
     /// `ssh://…`, or `teahouse-local:<root>`). The ssh user defaults to
-    /// `teahouse` (CLIENT-API.md §4 `invite`).
+    /// `teahouse` (docs/zh/b-commands.md `invite`).
     pub fn parse(relay: &str) -> Result<Endpoint> {
         let relay = relay.trim();
         if let Some(root) = relay.strip_prefix("teahouse-local:") {

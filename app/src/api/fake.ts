@@ -399,7 +399,7 @@ const handlers: Handlers = {
     return ok({ id: h.id, name: L(h.name), me: id, myRole: 'guest', seats: h.members.length, pendingProposals: h.proposals.length, sync: synced })
   },
   purgeBlob: () => written(),
-  // 一人多设备（DEVICES.md）：假数据里你有两台设备，这台是第一台
+  // 一人多设备（docs/zh/09-invite.md）：假数据里你有两台设备，这台是第一台
   pair: () => ok(`${PAIR_CODE}@relay.teahouse.example`),
   devices: () => ok(myDevices.map((d) => ({ ...d }))),
   unpair: ({ device }) => {
@@ -412,7 +412,7 @@ const handlers: Handlers = {
 }
 
 const writes: A.Command[] = ['openProblem', 'setStatus', 'updateProblem', 'updateNotice', 'addWork', 'updateWork', 'note', 'removeNote', 'postNotice', 'propose', 'withdraw', 'adopt', 'decline', 'seat', 'rename', 'purgeBlob']
-// 演示"被拒绝"：Relay 的理由原样转达（RELAY.md 第 3 节的口吻）
+// 演示"被拒绝"：Relay 的理由原样转达（docs/zh/a-laws.md的口吻）
 const refused: A.Result<never> = {
   ok: false,
   error: {

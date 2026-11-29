@@ -251,7 +251,7 @@ await step('邀请（invite）', async () => {
 
 await step('东家写的名字只是预填（inviteInfo）', async () => {
   const full = await engine(HOST, 'invite', { house, name: `小满${stamp}` })
-  const at = full.indexOf('@')   // INVITE.md：按第一个 @ 切开
+  const at = full.indexOf('@')   // docs/zh/09-invite.md：按第一个 @ 切开
   const [code, relay] = [full.slice(0, at), full.slice(at + 1)]
   const info = await engine(HOST, 'inviteInfo', { relay, code })
   if (info.name !== `小满${stamp}`) throw new Error(`engine says ${JSON.stringify(info)}`)

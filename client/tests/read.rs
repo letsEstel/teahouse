@@ -940,7 +940,7 @@ fn libgit2_agrees_with_git_on_trailers_and_first_parent_changes() {
             git(&h.dir, &["log", "-1", "--format=%s", hash]),
             "{hash}"
         );
-        // RELAY.md "显示顺序": compare with the first parent explicitly.
+        // docs/zh/a-laws.md "显示顺序": compare with the first parent explicitly.
         let first = format!("{hash}^");
         let mut args = vec![
             "-c",

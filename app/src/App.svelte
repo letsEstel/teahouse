@@ -102,7 +102,7 @@
       {:else if route.page === 'devices'}
         <Devices {house} />
       {:else if route.page === 'design' && (import.meta.env.DEV || backend.kind === 'fake')}
-        <!-- 设计陈列页，只在开发和假数据里（docs/DESIGN.md） -->
+        <!-- 设计陈列页，只在开发和假数据里（docs/zh/18-design.md） -->
         <Design {house} />
       {:else if route.page === 'archive'}
         <Archive {house} id={route.arg || undefined} />

@@ -1,5 +1,5 @@
 //! A snapshot of one teahouse's local clone, and every read view built from
-//! it (CLIENT-API.md §4 "读取"). Reads only committed objects of the local
+//! it (docs/zh/b-commands.md "读取"). Reads only committed objects of the local
 //! `main` and `refs/proposals/*`; never the network, never the working tree.
 
 use crate::error::{Code, Error, Result};
@@ -108,7 +108,7 @@ impl Snapshot {
                     chart_steps.push(i);
                 }
             }
-            // Within one step, posts go by file name (RELAY.md "显示顺序").
+            // Within one step, posts go by file name (docs/zh/a-laws.md "显示顺序").
             new_posts.sort_unstable();
             for p in new_posts {
                 let n = post_order.len();
@@ -150,7 +150,7 @@ impl Snapshot {
 
     // -- small helpers ------------------------------------------------------
 
-    /// The devices of a member, for that member's own view (docs/DEVICES.md
+    /// The devices of a member, for that member's own view (docs/zh/09-invite.md
     /// §5); others' devices are not shown.
     fn devices_of(&self, m: &teahouse_core::Member) -> Option<Vec<DeviceInfo>> {
         self.me.as_ref().filter(|me| me.id == m.id)?;
@@ -202,7 +202,7 @@ impl Snapshot {
     }
 
     pub(crate) fn my_role(&self) -> &'static str {
-        // A device without a seat reads as a guest would (CLIENT-API.md §2).
+        // A device without a seat reads as a guest would (docs/zh/05-keys.md).
         self.me.as_ref().map_or("guest", |m| m.role.as_str())
     }
 

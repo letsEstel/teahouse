@@ -2,7 +2,7 @@
 //! behind it, the engine (client/, `teahouse-client`).
 //!
 //! The interface calls `invoke('<command>', args)` with the command names of
-//! docs/CLIENT-API.md §4. One raw invoke handler hands every such call to
+//! docs/zh/b-commands.md One raw invoke handler hands every such call to
 //! `Client::call`, which answers with the §4 envelope (`{ok, data}` or
 //! `{ok: false, error}`); the shell passes it through unchanged. Git work can
 //! take a while, so each call runs on its own thread instead of the UI loop.
@@ -21,7 +21,7 @@
 //! a phone, and Downloads is where people look. On Android that is the shared
 //! `Download/` (an app may create its own files there without a permission).
 //!
-//! Background sync (CLIENT-API.md §4): while the app is in the foreground a
+//! Background sync (docs/zh/b-commands.md): while the app is in the foreground a
 //! thread syncs every teahouse every 60 s, backing off to at most 10 minutes
 //! after failures (as `teahouse-client serve` does). The interface reports
 //! foreground and background with the shell command `syncLoop {active}` (from
@@ -48,7 +48,7 @@ mod save;
 mod turn;
 use turn::{turn, Turn};
 
-/// `<app data>/teahouse` (CLIENT-API.md §2): houses/, blobs/, drafts/, device.
+/// `<app data>/teahouse` (docs/zh/05-keys.md): houses/, blobs/, drafts/, device.
 struct Root(PathBuf);
 
 /// One write or background sync at a time (git work on one copy).

@@ -135,7 +135,7 @@ screens.push(
   { name: 'kant-unseated-problem', hash: '#/kant/problem/0001', query: '&fake=unseated' },
   { name: 'wutong-refused', hash: '#/wutong/problem/0001', query: '&fake=refuse', act: async (p) => { await p.fill('.talk-write textarea', '我同意，周六我也来帮忙喷编号。'); await p.click('.talk-write button.submit'); await p.waitForTimeout(300) } },
 )
-// AI 成员的标记（docs/MCP.md）：三人创业团队里的 Claude
+// AI 成员的标记（docs/zh/16-machines.md）：三人创业团队里的 Claude
 const aiNote = (p) => p.click('a[data-file$="-claude.md"]')
 screens.push(
   { name: 'startup-proposal-ai', hash: '#/startup/proposal/p2' },
@@ -222,7 +222,7 @@ screens.push(
   { name: 'wutong-rename-host-dark', hash: '#/wutong/house', act: openRename, theme: 'dark', only1366: true, save: true },
 )
 
-// 第 20 轮：设计陈列页（docs/DESIGN.md），改样式后先看这一页
+// 第 20 轮：设计陈列页（docs/zh/18-design.md），改样式后先看这一页
 screens.push(
   { name: 'design', hash: '#/wutong/design', widths: [1366, 390], save: true },
   { name: 'design-dark', hash: '#/wutong/design', theme: 'dark', only1366: true, save: true },
@@ -252,7 +252,7 @@ screens.push(
   { name: 'loading-problem-dark', hash: '#/wutong/problem/0001', query: '&fake=loadpage', theme: 'dark', only1366: true, save: true },
 )
 
-// 第 27 轮：核桃园里的第七个茶摊子，小北街（docs/NAMES.zh.md）
+// 第 27 轮：核桃园里的第七个茶摊子，小北街（docs/zh/d-glossary.md）
 screens.push(
   { name: 'xiaobei-house-shot', hash: '#/xiaobei/house', widths: [1366, 390], save: true },
   { name: 'xiaobei-house-shot-phone', hash: '#/xiaobei/house', widths: [390], save: true, saveAt: 390 },

@@ -464,7 +464,7 @@ export default {
 
   // 设计陈列页（只在开发和假数据里）
   'design.title': 'Gestaltung',
-  'design.lead': 'Alle Farben, Schriften, Zeichen und Zustände der Bausteine. Nach Stiländerungen zuerst hier nachsehen. Erläuterung in docs/DESIGN.md.',
+  'design.lead': 'Alle Farben, Schriften, Zeichen und Zustände der Bausteine. Nach Stiländerungen zuerst hier nachsehen. Erläuterung in docs/zh/18-design.md.',
   'design.colors': 'Farben',
   'design.type': 'Schrift',
   'design.body': 'Fließtext 15 px, Zeilenhöhe 1,6. Hierarchie entsteht durch Größe, Gewicht und Weißraum, nicht durch Karten oder Schatten.',

@@ -1,4 +1,4 @@
-//! This device's key (CLIENT-API.md §2): one ed25519 key, made on first use.
+//! This device's key (docs/zh/05-keys.md): one ed25519 key, made on first use.
 //! It signs every commit (SSHSIG, the format of git's `gpg.format=ssh`) and
 //! authenticates to the relay.
 //!

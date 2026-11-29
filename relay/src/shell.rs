@@ -8,7 +8,7 @@
 //! fixed list of teahouse commands (attachments, invitations); nothing else
 //! can be executed.
 //!
-//! Keys with no seat anywhere get `redeem-shell` instead (INVITE.md rule 6):
+//! Keys with no seat anywhere get `redeem-shell` instead (docs/zh/09-invite.md):
 //! the same entry, restricted to `redeem` and `invite-info`.
 
 use crate::audit::{self, Entry};

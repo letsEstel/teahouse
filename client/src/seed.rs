@@ -1,5 +1,5 @@
 //! `dev-seed`: turns `fixtures/houses.zh.json` (exported by the interface,
-//! CLIENT-API.md §6) into real teahouses on a local relay, for development.
+//! docs/zh/19-i18n.md) into real teahouses on a local relay, for development.
 //!
 //! Every member gets an engine of their own (`<people>/<member>/`, with a
 //! device key). Each teahouse is opened at the relay with its host, and its

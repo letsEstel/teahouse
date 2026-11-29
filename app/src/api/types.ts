@@ -1,4 +1,4 @@
-// 引擎返回的数据模型：docs/CLIENT-API.md 第 3 节，逐字照搬。
+// 引擎返回的数据模型：docs/zh/12-copy.md，逐字照搬。
 // 用户写的内容都是普通字符串（不分语言）；界面自身的文字走 i18n。
 // 与 main 上的定稿（8e931bf）一致。标了"提议"的是合同里还没有的，全部可选。
 
@@ -44,7 +44,7 @@ export interface Notification {
  *  'ai' 是旧引擎的说法，也算机器 */
 export interface Member { id: string; name: string; role: Role; joined: string; kind?: 'human' | 'machine' | 'ai'; agent?: string; devices?: DeviceInfo[] }
 export const isMachine = (m: Pick<Member, 'kind'>) => m.kind === 'machine' || m.kind === 'ai'
-/** 我的一台设备（docs/DEVICES.md）。name 为空 = 第一台设备；fingerprint 形如 SHA256:… */
+/** 我的一台设备（docs/zh/09-invite.md）。name 为空 = 第一台设备；fingerprint 形如 SHA256:… */
 export interface DeviceInfo { name: string; fingerprint: string; added: string; thisDevice: boolean }
 export interface Event { by: string; act: Act; title: string; when: string; problem?: string; status?: Status }
 /** id = 留言文件的仓库路径；when = 进入茶馆的时间，writtenAt = 文件名里的时间戳 */

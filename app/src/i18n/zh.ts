@@ -551,7 +551,7 @@ export default {
 
   // 设计陈列页（只在开发和假数据里）
   'design.title': '设计陈列',
-  'design.lead': '所有颜色、字体、符号和组件的各种状态。改了样式，先看这一页。说明在 docs/DESIGN.md。',
+  'design.lead': '所有颜色、字体、符号和组件的各种状态。改了样式，先看这一页。说明在 docs/zh/18-design.md。',
   'design.colors': '颜色',
   'design.type': '字体和排版',
   'design.body': '正文 15 号，行高 1.6。层级靠字号、字重和留白来分，不靠卡片和阴影。',

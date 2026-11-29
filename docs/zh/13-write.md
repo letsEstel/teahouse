@@ -60,7 +60,7 @@
 <!-- 摘自 client/src/commit.rs -->
 ```rust
 //! Making commits the way every client must: on top of a known tree, with
-//! the `Problem:` and `Act:` trailers of CLIENT-API.md §1.4, signed with the
+//! the `Problem:` and `Act:` trailers of docs/zh/13-write.md, signed with the
 //! device key in git's ssh signature format.
 ```
 

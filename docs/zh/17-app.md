@@ -11,7 +11,7 @@
 <!-- 摘自 app/src/api/backend.ts -->
 ```ts
 // 界面和引擎之间只有这一个口子：call(命令名, 参数)。
-// 命令名、参数、返回值见 docs/CLIENT-API.md 第 4 节（类型在 ./types.ts）。
+// 命令名、参数、返回值见 docs/zh/b-commands.md（类型在 ./types.ts）。
 //   fake  —— 现在：假数据（./fake.ts），截图和预览都用它
 //   http  —— 第 2 步：开发期 POST http://127.0.0.1:7377/v1/<命令名>
 //   tauri —— 打包后 invoke('<命令名>', 参数)（./tauri.ts）
@@ -38,7 +38,7 @@
 <!-- 摘自 app/src-tauri/src/lib.rs -->
 ```rust
 //! The interface calls `invoke('<command>', args)` with the command names of
-//! docs/CLIENT-API.md §4. One raw invoke handler hands every such call to
+//! docs/zh/b-commands.md One raw invoke handler hands every such call to
 //! `Client::call`, which answers with the §4 envelope (`{ok, data}` or
 //! `{ok: false, error}`); the shell passes it through unchanged. Git work can
 //! take a while, so each call runs on its own thread instead of the UI loop.

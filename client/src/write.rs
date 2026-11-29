@@ -1,4 +1,4 @@
-//! The write commands of CLIENT-API.md §4: write locally first, then try to
+//! The write commands of docs/zh/b-commands.md: write locally first, then try to
 //! push. Every commit is signed with the device key.
 //!
 //! * Preflight: the engine checks roles and texts with `teahouse-core`
@@ -68,7 +68,7 @@ fn attachment_name(name: Option<&str>, from: &str) -> String {
     }
 }
 
-/// Largest attachment (CLIENT-API.md §1.6).
+/// Largest attachment (docs/zh/10-store.md).
 pub const MAX_BLOB: u64 = 100 * 1024 * 1024;
 
 #[derive(Debug, Serialize)]
@@ -1291,7 +1291,7 @@ impl<'c> Writer<'c> {
         }
         let mut tree = index.write_tree_to(repo)?;
         // A new problem whose number main took meanwhile moves to the next
-        // free number, inside this merge (CLIENT-API.md §1.5).
+        // free number, inside this merge (docs/zh/06-rules.md).
         let mut problem = p.problem.clone();
         let mut renumbered = Vec::new();
         let base = repo.merge_base(head.id(), tip)?;
@@ -1426,7 +1426,7 @@ impl<'c> Writer<'c> {
 
     /// The host removes an attachment's content for good: the reference is
     /// marked `purged: <time> <host>` (a signed commit), and once that is on
-    /// the relay, the relay deletes the file (CLIENT-API.md §1.6).
+    /// the relay, the relay deletes the file (docs/zh/10-store.md).
     pub fn purge_blob(self, id: &str, args: &Value) -> Result<WriteResult> {
         self.require(&[Role::Host], "purgeBlob")?;
         // A work's attachment, or a post's (its commit faces the post's topic).

@@ -1,7 +1,7 @@
 //! The engine's view of a local clone, through libgit2 (`git2`).
 //!
 //! The engine never runs an external git program: it must compile into the
-//! Android app unchanged (CLIENT-API.md §2, §7). Everything here reads
+//! Android app unchanged (docs/zh/05-keys.md, §7). Everything here reads
 //! committed objects, never the working tree, and answers the same questions
 //! the relay asks `git` itself (first-parent steps, trailers, diffs), so both
 //! sides agree on what a commit is. `tests/read.rs` builds its clones with

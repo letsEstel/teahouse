@@ -160,7 +160,7 @@ fn valid_notice_stem(s: &str) -> bool {
 /// An attachment of a post: `talk/<…>/<stamp>-<member>/<file>.ref.md`, in a
 /// directory named after the post (`talk/<…>/<stamp>-<member>.md`). Returns
 /// the post's path; `None` if it is not one. Only references live there:
-/// the files themselves are in the attachment store (CLIENT-API.md §1.6).
+/// the files themselves are in the attachment store (docs/zh/10-store.md).
 pub fn talk_attachment_post(path: &str) -> Option<String> {
     let (dir, file) = path.rsplit_once('/')?;
     let lower = file.to_ascii_lowercase();

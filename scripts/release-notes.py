@@ -28,7 +28,7 @@ def short(subject: str) -> str:
     pr = f" ({m.group(1)})" if m else ""
     body = subject[: m.start()] if m else subject
     parts = [p.strip() for p in re.split(r"：|；|;|——", body) if p.strip()]
-    # "界面：…", "CI 打包机：…", "DEVELOP.md：…": the part before the colon is a label or a file
+    # "界面：…", "CI 打包机：…", "README.zh.md：…": the part before the colon is a label or a file
     if len(parts) > 1 and (len(parts[0]) <= 4 or re.search(r"\.md$|^(CI|docs?)\b", parts[0], re.I)):
         parts = parts[1:]
     text = parts[0] if parts else body

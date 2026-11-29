@@ -73,7 +73,7 @@ owner: wang
 <!-- 摘自 client/src/house.rs -->
 ```rust
 //! A snapshot of one teahouse's local clone, and every read view built from
-//! it (CLIENT-API.md §4 "读取"). Reads only committed objects of the local
+//! it (docs/zh/b-commands.md "读取"). Reads only committed objects of the local
 //! `main` and `refs/proposals/*`; never the network, never the working tree.
 ```
 
@@ -84,7 +84,7 @@ owner: wang
 <!-- 摘自 client/src/git.rs -->
 ```rust
 //! The engine never runs an external git program: it must compile into the
-//! Android app unchanged (CLIENT-API.md §2, §7). Everything here reads
+//! Android app unchanged (docs/zh/05-keys.md, §7). Everything here reads
 //! committed objects, never the working tree, and answers the same questions
 //! the relay asks `git` itself (first-parent steps, trailers, diffs), so both
 //! sides agree on what a commit is. `tests/read.rs` builds its clones with

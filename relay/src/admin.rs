@@ -457,7 +457,7 @@ pub fn check(root: &Root, only: Option<&str>) -> Result<()> {
 }
 
 /// The line for a key with no seat anywhere (AuthorizedKeysCommand only):
-/// it may redeem an invitation and nothing else (INVITE.md rule 6).
+/// it may redeem an invitation and nothing else (docs/zh/09-invite.md).
 pub fn redeem_line(root: &Root, binary: &str, key: &PublicKey) -> Result<String> {
     let root_s = root.dir_str()?;
     Ok(format!(

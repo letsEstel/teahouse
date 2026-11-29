@@ -551,7 +551,7 @@ export default {
 
   // 设计陈列页（只在开发和假数据里）
   'design.title': 'Design gallery',
-  'design.lead': 'Every colour, typeface, mark and component state. Look here first after changing styles. Notes in docs/DESIGN.md.',
+  'design.lead': 'Every colour, typeface, mark and component state. Look here first after changing styles. Notes in docs/zh/18-design.md.',
   'design.colors': 'Colour',
   'design.type': 'Type',
   'design.body': 'Body text is 15 px with a line height of 1.6. Hierarchy comes from size, weight and space, not cards or shadows.',

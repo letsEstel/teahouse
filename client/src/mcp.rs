@@ -1,8 +1,8 @@
-//! `teahouse-client mcp`: an MCP server on stdio (docs/MCP.md §3), so an AI
+//! `teahouse-client mcp`: an MCP server on stdio (docs/zh/16-machines.md), so an AI
 //! such as Claude Code can sit in a teahouse as a member.
 //!
 //! It is one more interface to the same engine: the same local clones, the
-//! same device key, the same commands and JSON as CLIENT-API.md §4.
+//! same device key, the same commands and JSON as docs/zh/b-commands.md
 //! `kind = "machine"` is a label, not a rank (法则第 17 条): the tools offered
 //! follow the seats this AI holds. Every member gets the guest's tools; a steward
 //! also `setStatus`, `removeNote`, `adopt` and `decline`; a host also

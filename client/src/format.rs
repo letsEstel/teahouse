@@ -1,4 +1,4 @@
-//! The content formats of CLIENT-API.md §1: frontmatter, problems, works,
+//! The content formats of docs/zh/12-copy.md: frontmatter, problems, works,
 //! attachment references, notices, posts and commit trailers. Pure functions,
 //! no I/O.
 
@@ -208,7 +208,7 @@ pub fn parse_post_path(path: &str) -> Option<PostPath<'_>> {
 // Commits
 
 /// The act of a commit: its `Act:` trailer, or inferred from what it changed
-/// (CLIENT-API.md §1.4) when there is none.
+/// (docs/zh/13-write.md) when there is none.
 pub fn infer_act(trailer: Option<&str>, changes: &[(char, String)]) -> Act {
     if let Some(a) = trailer.and_then(Act::parse) {
         return a;
