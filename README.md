@@ -1,7 +1,5 @@
 # Teahouse
 
-*Architecture No. 1 in Rust, Op. 1*
-
 <p align="center">
   <img src="docs/screenshots/en/1-seats.jpg" alt="Seats: Wutong Lane No. 3, a neighbourhood room (example data)" width="49%">
   <img src="docs/screenshots/en/2-notices.jpg" alt="Notice board with replies (example data)" width="49%">
@@ -13,8 +11,6 @@
   <img src="docs/screenshots/en/4-phone-band.jpg" alt="Phone: the seats of The Old Laces, a band" width="32%">
   <img src="docs/screenshots/en/5-phone-lab.jpg" alt="Phone: a problem in the Droplet Paper Group" width="32%">
 </p>
-
-v0.1 · *Anji* (安吉白茶)
 
 **English** · [中文](README.zh.md) · [Deutsch](README.de.md)
 

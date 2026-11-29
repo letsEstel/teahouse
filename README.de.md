@@ -1,7 +1,5 @@
 # Teahouse · Teehaus
 
-*Architecture No. 1 in Rust, Op. 1*
-
 <p align="center">
   <img src="docs/screenshots/de/1-seats.jpg" alt="Plätze: Wutong-Gasse Nr. 3, ein Nachbarschaftsraum (Beispieldaten)" width="49%">
   <img src="docs/screenshots/de/2-notices.jpg" alt="Aushänge mit Antworten (Beispieldaten)" width="49%">
@@ -13,8 +11,6 @@
   <img src="docs/screenshots/de/4-phone-band.jpg" alt="Telefon: die Plätze von The Old Laces, einer Band" width="32%">
   <img src="docs/screenshots/de/5-phone-lab.jpg" alt="Telefon: ein Problem der Tröpfchen-Schreibgruppe" width="32%">
 </p>
-
-v0.1 · *Anji* (安吉白茶)
 
 [English](README.md) · [中文](README.zh.md) · **Deutsch**
 
